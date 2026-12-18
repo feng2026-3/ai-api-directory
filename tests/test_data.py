@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlparse
 
-HTML = (Path(__file__).resolve().parents[1] / 'index.html').read_text(encoding='utf-8')
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / 'index.html').read_text(encoding='utf-8')
 MATCH = re.search(r'const DATA = (\[.*?\]);\s*\nconst I18N', HTML, re.S)
 
 class DirectoryTests(unittest.TestCase):
@@ -31,6 +32,31 @@ class DirectoryTests(unittest.TestCase):
         for item in self.data:
             if item.get('base'):
                 self.assertEqual(urlparse(item['base']).scheme, 'https')
+
+    def test_entries_have_complete_english_text(self):
+        persian = re.compile(r'[\u0600-\u06FF]')
+        for item in self.data:
+            with self.subTest(item=item.get('name')):
+                en = item.get('en')
+                self.assertIsInstance(en, dict)
+                for key in ('short', 'desc', 'offer', 'risk'):
+                    value = en.get(key)
+                    self.assertTrue(isinstance(value, str) and value.strip(), f'missing English {key}')
+                    self.assertIsNone(persian.search(value), f'Persian text in English {key}')
+
+    def test_i18n_blocks_exist_for_both_languages(self):
+        self.assertRegex(HTML, r'\bfa:\{')
+        self.assertRegex(HTML, r'\ben:\{')
+        self.assertIn('const CATS_EN', HTML)
+
+    def test_font_is_local_and_no_external_cdn(self):
+        self.assertIn('@font-face', HTML)
+        self.assertIn('./fonts/Vazirmatn-VF.woff2', HTML)
+        font = ROOT / 'fonts' / 'Vazirmatn-VF.woff2'
+        self.assertTrue(font.is_file())
+        self.assertEqual(font.read_bytes()[:4], b'wOF2')
+        for blocked in ('fonts.googleapis.com', 'fonts.gstatic.com', 'google.com/s2/favicons'):
+            self.assertNotIn(blocked, HTML)
 
 if __name__ == '__main__':
     unittest.main()
