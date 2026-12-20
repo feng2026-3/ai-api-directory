@@ -15,6 +15,16 @@ class DirectoryTests(unittest.TestCase):
             raise AssertionError('DATA block not found')
         cls.data = json.loads(MATCH.group(1))
 
+    def test_clear_all_reaches_the_url_and_keeps_one_history_entry(self):
+        # Clearing must push one entry even when the next URL is the bare path.
+        self.assertRegex(HTML, r'if\(s===lastUrlState&&mode!=="push"\)return;')
+        self.assertRegex(HTML, r'navMode=had\?"push":"replace";')
+        self.assertIn('id="reset"', HTML)
+
+    def test_hero_shows_the_filtered_count(self):
+        self.assertIn('id="s-show"', HTML)
+        self.assertRegex(HTML, r'heroN\.textContent=fmt\(list\.length\);')
+
     def test_entries_have_unique_ids_and_descriptions(self):
         self.assertGreater(len(self.data), 0)
         ids = [item['id'] for item in self.data]

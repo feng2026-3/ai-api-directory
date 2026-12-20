@@ -106,10 +106,12 @@ html[dir="rtl"] .brand-text small{text-align:end}
 .hero-action.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.34)}
 .hero-action.secondary:hover{background:rgba(255,255,255,.15)}
 .hero-action:focus-visible{outline-color:#fff!important;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;max-width:620px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:24px;max-width:680px}
 .stat{position:relative;display:flex;flex-direction:column;gap:2px;min-width:0;padding:11px 13px 10px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(3,20,10,.42));box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(4px);transition:border-color .2s,transform .2s}
 .stat:hover{border-color:rgba(142,240,178,.4);transform:translateY(-2px)}
 .stat b{display:flex;align-items:baseline;gap:1px;color:#fff;font-size:21px;font-weight:800;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat-show b{transition:color .25s ease}
+.stat-show.filtered b{color:#7ef0a8}
 .stat b .u{font-size:10.5px;font-weight:700;color:#8fd9ae;margin-inline-start:2px}
 .stat span{color:#cfe9db;font-size:11px;line-height:1.55}
 .stat::after{content:"";position:absolute;inset-inline-start:0;bottom:0;width:38%;height:2px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#27d66b,transparent);opacity:.8}
@@ -238,8 +240,8 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;padding-bottom:44px}
 .card{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--radius);border:1px solid #2b2d32;background:linear-gradient(180deg,#18191d,#141518);box-shadow:0 10px 25px rgba(0,0,0,.14);transition:border-color .2s,transform .2s,box-shadow .2s}
 .grid.anim .card{animation:cardIn .55s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:min(calc(var(--i,0)*26ms),320ms)}
-.grid.cat .card{animation:catIn .38s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:min(calc(var(--i,0)*20ms),240ms)}
-@keyframes catIn{from{opacity:0;transform:scale(.975)}to{opacity:1;transform:none}}
+.grid.cat .card{animation:catIn .46s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:min(calc(var(--i,0)*18ms),200ms)}
+@keyframes catIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.98)}60%{opacity:1}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
   .grid.anim .card>*{animation:partIn .5s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:calc(min(var(--i,0)*26ms,320ms) + 90ms)}
@@ -472,6 +474,7 @@ footer p{margin:0}
           <div class="stat"><b id="s-official">۴</b><span data-i18n="st2">مستندات رسمی</span></div>
           <div class="stat"><b><span id="s-api">۳۰</span><span class="u" id="s-api-pct" aria-hidden="true"></span></b><span data-i18n="st4">نشانی API</span></div>
           <div class="stat"><b id="s-open">۲۶</b><span data-i18n="st5">بدون VPN شناخته‌شده</span></div>
+          <div class="stat stat-show"><b id="s-show">۴۱</b><span data-i18n="st6">در فیلتر فعلی</span></div>
         </div>
         <div class="hero-tags">
           <span class="hero-tag"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg><span data-i18n="tag1">جست‌وجوی سریع</span></span>
@@ -602,6 +605,7 @@ const I18N = {
     clearAria:"پاک کردن جست‌وجو",
     chipsAria:"فیلتر دسته‌بندی",
     all:"همه", apiOnly:"فقط دارای نشانی API", reset:"پاک کردن فیلترها",
+    st6:"در فیلتر فعلی", showingAria:(n,t)=>`${n} از ${t} سرویس نشان داده شده`,
     sortLabel:"ترتیب", sortDefault:"پیش‌فرض", sortName:"نام (الفبا)", sortApi:"دارای نشانی API",
     provEyebrow:"یک نگاه به داده‌ها", provTitle:"سرویس‌ها در یک نگاه", provSub:"دسته‌بندی، وضعیت نشانی API و دامنه‌ها.",
     kpiTotal:"سرویس فهرست‌شده", kpiApi:"با نشانی API", kpiHttp:"پیوند HTTP", kpiOfficial:"مستندات رسمی",
@@ -661,6 +665,7 @@ const I18N = {
     clearAria:"Clear search",
     chipsAria:"Category filter",
     all:"All", apiOnly:"With API address only", reset:"Clear filters",
+    st6:"shown now", showingAria:(n,t)=>`${n} of ${t} services shown`,
     sortLabel:"Sort", sortDefault:"Default", sortName:"Name (A–Z)", sortApi:"With API address",
     provEyebrow:"A LOOK AT THE DATA", provTitle:"Providers at a glance", provSub:"Categories, API address status and domains.",
     kpiTotal:"services listed", kpiApi:"with API address", kpiHttp:"HTTP links", kpiOfficial:"official docs",
@@ -938,9 +943,17 @@ function render(){
   const t=I18N[lang], nq=normalize(q), list=sortList(DATA.filter(d=>match(d,nq))), total=DATA.length;
   const cnt=list.length===1?t.resultOne:(list.length===total?t.res(fmt(list.length)):t.resFiltered(fmt(list.length),fmt(total)));
   $("#count").textContent=list.length===1?fmt(list.length)+" "+t.resultOne:cnt;
+  // The count in the hero follows the filters too; it falls back to the full total.
+  const heroN=$("#s-show");
+  if(heroN){
+    heroN.textContent=fmt(list.length);
+    const on=!!(nq||cat!=="*"||apiOnly||tagFilter||irFilter);
+    heroN.parentElement.classList.toggle("filtered",on);
+    heroN.parentElement.setAttribute("aria-label",t.showingAria(fmt(list.length),fmt(total)));
+  }
   $("#grid").setAttribute("aria-label",t.gridAria);
   $("#grid").setAttribute("aria-busy","false");
-  // Animate cards only on the first paint and on language change, not on every keystroke.
+  // Animate cards only on the first paint, language change and a new category, not on every keystroke.
   $("#grid").classList.toggle("anim",firstRender||render.reason==="lang");
   $("#grid").classList.toggle("cat",render.reason==="cat");
   firstRender=false; render.reason=null;
@@ -986,6 +999,10 @@ function applyLang(){
 function resetAll(){
   q=""; $("#q").value=""; $("#clr").hidden=true; cat="*"; apiOnly=false; tagFilter="";
   sortBy="default"; $("#sort").value="default"; irFilter=""; $("#irSel").value="";
+  clearTimeout(qTimer);
+  // One history entry, so Back returns to the filters you had before clearing; nothing to clear adds none.
+  const had=q.trim()||cat!=="*"||apiOnly||tagFilter||irFilter||sortBy!=="default";
+  navMode=had?"push":"replace";
   renderChips(); renderApiOnly(); render();
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.dataset.v===cat)return;cat=b.dataset.v;navMode="push";renderChips();render.reason="cat";render();const el=[...$("#chips").children].find(c=>c.dataset.v===cat);if(el)el.focus({preventScroll:true});});
@@ -1074,8 +1091,9 @@ function urlState(){
 }
 function syncUrl(){
   const s=urlState(), mode=navMode; navMode="replace";
+  // A clear action must still reach the URL even when it lands on the value it started with.
   if(mode==="skip")return;
-  if(s===lastUrlState)return;
+  if(s===lastUrlState&&mode!=="push")return;
   lastUrlState=s;
   const fn=mode==="push"&&history.pushState?history.pushState:history.replaceState;
   if(!fn)return;
