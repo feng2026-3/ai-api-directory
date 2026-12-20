@@ -282,6 +282,15 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .tags-more[open]>summary .tm-n{font-size:0}
 .tags-more[open]>summary .tm-n::after{content:"−";font-size:10.5px}
 .tags-more>.tags{margin-top:6px;justify-content:flex-end}
+@keyframes tagsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .tags-more[open]>.tags{animation:tagsIn .24s cubic-bezier(.2,.7,.2,1)}
+  .tags-more>summary{transition:border-color .18s,color .18s}
+  .tags-more[open]>summary .tm-n{display:inline-block;animation:tagsIn .2s ease}
+}
+.ir-legend{display:flex;align-items:flex-start;gap:6px;margin:6px 2px 0;font-size:11.5px;line-height:1.7;color:#8f9892}
+.ir-legend svg{width:13px;height:13px;flex:none;margin-top:4px;stroke:#8f9892;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge.ir .ir-q{font-size:9px;font-weight:700;opacity:.85;margin-inline-end:3px;border:1px solid currentColor;border-radius:50%;width:12px;height:12px;display:inline-grid;place-items:center;line-height:1}
 .ir-open{color:#8fd9ae;border-color:rgba(39,214,107,.3);background:rgba(39,214,107,.07)}
 .ir-vpn{color:#ffc48a;border-color:rgba(255,150,60,.32);background:rgba(255,150,60,.08)}
 .ir-check{color:#a9b8c4;border-color:#2f3a33;background:#161a18}
@@ -319,6 +328,21 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .modal-card li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .modal-card kbd{min-width:22px;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);background:#0f1013;color:var(--txt);font-family:inherit;font-size:12px;font-weight:600;line-height:1.6;text-align:center}
 .modal-card .ghost{width:100%}
+.modal-card.detail-card{width:min(100%,560px);max-height:min(86vh,660px);overflow:auto;overscroll-behavior:contain}
+.detail-card .d-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.detail-card .d-head h3{margin:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.detail-card .d-head .logo{width:38px;height:38px;font-size:15px;border-radius:11px}
+.detail-card .d-close{width:34px;height:34px;flex:none;margin-inline-start:auto;border-radius:9px;display:grid;place-items:center;color:var(--muted);font-size:14px;border:1px solid #2c2f34;background:#1a1c1f}
+.detail-card .d-close:hover{color:#fff;border-color:#1e8a4d}
+.detail-card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;margin:0 0 14px;font-size:12.5px;line-height:1.8}
+.detail-card dt{color:#8fd9ae;font-weight:700;white-space:nowrap}
+.detail-card dd{margin:0;min-width:0;color:var(--muted);overflow-wrap:anywhere}
+.detail-card dd code{direction:ltr;display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#d7f5e2}
+.sample-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.sample-head .kv-label{margin:0}
+pre.sample{margin:0 0 10px;direction:ltr;text-align:left;font:11.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d7f5e2;background:#0f1013;border:1px solid var(--line);border-radius:10px;padding:11px 12px;overflow-x:auto;white-space:pre;tab-size:2}
+.sample-note{margin:0 0 14px;font-size:11.5px;line-height:1.75;color:var(--dim)}
+@media(max-width:480px){.detail-card dl{grid-template-columns:1fr;gap:2px}.detail-card dt{margin-top:6px}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 mark{background:rgba(39,214,107,.22);color:inherit;border-radius:4px;padding:0 2px;box-shadow:inset 0 -1px 0 rgba(39,214,107,.45)}
@@ -439,7 +463,7 @@ footer p{margin:0}
         <div class="stats">
           <div class="stat"><b id="s-total">۴۱</b><span data-i18n="st1">سرویس</span></div>
           <div class="stat"><b id="s-official">۴</b><span data-i18n="st2">مستندات رسمی</span></div>
-          <div class="stat"><b id="s-api">۳۰</b><span data-i18n="st4">نشانی API</span></div>
+          <div class="stat"><b><span id="s-api">۳۰</span><span class="u" id="s-api-pct" aria-hidden="true"></span></b><span data-i18n="st4">نشانی API</span></div>
           <div class="stat"><b id="s-open">۲۶</b><span data-i18n="st5">بدون VPN شناخته‌شده</span></div>
         </div>
         <div class="hero-tags">
@@ -490,6 +514,7 @@ footer p{margin:0}
         <option value="check" data-i18n="irCheck">نامعلوم</option>
         <option value="vpn" data-i18n="irVpn">VPN لازم است</option>
       </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+      <p class="ir-legend" id="ir-legend"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-i18n="irHint">این وضعیت فقط بر اساس دامنه و CDN حدس زده شده است، نه تست زنده. اگر فیلتر باشد، VPN لازم است.</span></p>
       <label class="sort"><span class="sort-lbl" data-i18n="sortLabel">ترتیب</span><select id="sort">
         <option value="default" data-i18n="sortDefault">پیش‌فرض</option>
         <option value="name" data-i18n="sortName">نام (الفبا)</option>
@@ -504,6 +529,10 @@ footer p{margin:0}
     <button type="button" class="linkbtn btn-reset-all" id="reset" data-reset hidden>✕ <span data-reset-label>پاک کردن همه فیلترها</span></button>
   </div>
   <section class="grid" id="grid" aria-label="فهرست ارائه‌دهندگان"></section>
+
+  <div class="modal" id="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+    <div class="modal-card detail-card" id="detail-body"></div>
+  </div>
 
   <div class="modal" id="shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" hidden>
     <div class="modal-card">
@@ -586,10 +615,15 @@ const I18N = {
     emptyBtn:"پاک کردن جست‌وجو و فیلترها",
     verified:"تأییدشده", un:"تأییدنشده", httpBadge:"لینک HTTP",
     fitLabel:"مناسب برای", tagsAria:"برچسب‌های سرویس", tagFilter:"فیلتر برچسب:", tagClear:"حذف فیلتر برچسب",
-    irLabel:"دسترسی از ایران", irHint:"این وضعیت فقط بر اساس دامنه و CDN حدس زده شده است، نه تست زنده. اگر فیلتر باشد، VPN لازم است.", irFilter:"فیلتر دسترسی از ایران",
+    irLabel:"دسترسی از ایران", irGuess:"حدسی", irHint:"این وضعیت فقط بر اساس دامنه و CDN حدس زده شده است، نه تست زنده. اگر فیلتر باشد، VPN لازم است.", irFilter:"فیلتر دسترسی از ایران",
     resetAll:"پاک کردن همه فیلترها", moreTags:"تگ‌های بیشتر", fewerTags:"کمتر",
     offerLabel:"شرایط اعلام‌شده", apiLabel:"نشانی API (تست‌نشده)", riskLabel:"نکته ایمنی",
     docs:"مستندات", visit:"بازدید سایت", copy:"کپی",
+    details:"جزئیات", detailTitle:"جزئیات سرویس", close:"بستن",
+    dSite:"سایت", dApi:"نشانی API", dDocs:"مستندات", dCat:"دسته", dIr:"دسترسی از ایران",
+    dTags:"تگ‌ها", dSrc:"منبع داده", srcOfficial:"مستندات رسمی", srcListed:"معرفی جامعه",
+    sampleTitle:"نمونه درخواست", sampleNote:"نمونه فقط شکل درخواست را نشان می‌دهد؛ نشانی و نام مدل را با مستندات فعلی سرویس جور کنید. کلید خود را در کد یا جای عمومی نگذارید.",
+    sampleNoApi:"برای این سرویس نشانی API ثبت نشده، پس نمونه‌ای هم نیست. از لینک مستندات یا سایت شروع کنید.",
     copyApiAria:"کپی نشانی API", copySiteAria:"کپی نشانی سایت",
     copied:"کپی شد", copyFailed:"کپی ناموفق بود",
     foot:"این صفحه صرفاً یک فهرست اطلاعاتی است و هیچ وابستگی یا تأییدی نسبت به سرویس‌های نام‌برده ندارد. مسئولیت استفاده بر عهده کاربر است.",
@@ -640,10 +674,15 @@ const I18N = {
     emptyBtn:"Clear search and filters",
     verified:"Verified", un:"Untested", httpBadge:"HTTP link",
     fitLabel:"Best for", tagsAria:"Service tags", tagFilter:"Tag filter:", tagClear:"Remove tag filter",
-    irLabel:"Access from Iran", irHint:"This is inferred from the domain and CDN, not a live test. A VPN is needed if a service is filtered.", irFilter:"Filter by Iran access",
+    irLabel:"Access from Iran", irGuess:"Guessed", irHint:"This is inferred from the domain and CDN, not a live test. A VPN is needed if a service is filtered.", irFilter:"Filter by Iran access",
     resetAll:"Clear all filters", moreTags:"More tags", fewerTags:"Fewer",
     offerLabel:"Stated offer", apiLabel:"API address (untested)", riskLabel:"Safety note",
     docs:"Documentation", visit:"Visit site", copy:"Copy",
+    details:"Details", detailTitle:"Service details", close:"Close",
+    dSite:"Site", dApi:"API address", dDocs:"Documentation", dCat:"Category", dIr:"Access from Iran",
+    dTags:"Tags", dSrc:"Data source", srcOfficial:"Official documentation", srcListed:"Community listing",
+    sampleTitle:"Request sample", sampleNote:"The sample shows only the request shape. Match the address and model name with the provider's current docs. Never put your key in code or a public place.",
+    sampleNoApi:"This service has no listed API address, so there is no sample. Start from its documentation or site link.",
     copyApiAria:"Copy API address", copySiteAria:"Copy site URL",
     copied:"Copied", copyFailed:"Copy failed",
     foot:"This page is an informational directory only. No affiliation with or endorsement of the listed services. Use at your own risk.",
@@ -690,6 +729,7 @@ const ICON_COPY='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" w
 const ICON_EXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>';
 const ICON_DOC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
 const ICON_CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+const ICON_INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>';
 const ICON_EMPTY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2M8 11h6"/></svg>';
 const SEARCH=new Map(DATA.map(d=>{
   const parts=[d.id,d.name,d.url,d.base,d.docs,d.short,d.desc,d.fit,d.offer,d.risk,d.status,d.cat,CATS_FA[d.cat]||"",CATS_EN[d.cat]||""];
@@ -725,7 +765,7 @@ function renderStats(){
   countTo($("#s-total"),total);
   countTo($("#s-official"),DATA.filter(d=>d.cat==="مستندات رسمی").length);
   countTo($("#s-api"),api);
-  $("#s-api").insertAdjacentHTML("beforeend",`<span class="u" aria-hidden="true">${fmt(pct)}%</span>`);
+  $("#s-api-pct").textContent=fmt(pct)+"%";
   countTo($("#s-open"),open);
 }
 function renderChips(){
@@ -788,7 +828,7 @@ function card(d,i){
       <span class="badge b-cat">${esc(catLabel(d.cat))}</span>
       ${d.verified&&d.cat!=="مستندات رسمی"?`<span class="badge b-ok">${esc(t.verified)}</span>`:d.verified?"":`<span class="badge b-warn">${esc(t.un)}</span>`}
       ${http?`<span class="badge b-warn">${esc(t.httpBadge)}</span>`:""}
-      ${d.ir?`<span class="badge ir ir-${esc(d.ir)}" title="${esc(L("irNote"))}">${esc(IR[d.ir][lang==="fa"?0:1])}</span>`:""}
+      ${d.ir?`<span class="badge ir ir-${esc(d.ir)}" title="${esc(t.irGuess)}: ${esc(L("irNote"))}"><span class="ir-q" aria-hidden="true">?</span>${esc(IR[d.ir][lang==="fa"?0:1])}</span>`:""}
     </div>
     <p class="desc">${hl(L("desc"))}</p>
     ${L("fit")?`<p class="fit"><span class="fit-l">${esc(t.fitLabel)}</span>${esc(L("fit"))}</p>`:""}
@@ -798,10 +838,60 @@ function card(d,i){
     ${L("risk")?`<div class="box box-risk"><span class="kv-label">${esc(t.riskLabel)}</span>${esc(L("risk"))}</div>`:""}
     ${d.docs?`<a class="docs-link" href="${esc(d.docs)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.docs)} (${esc(t.newTab)})">${ICON_DOC}${esc(t.docs)}${ICON_EXT}</a>`:""}
     <div class="cfoot">
+      <button type="button" class="ghost btn-details" data-detail="${esc(d.id)}" aria-haspopup="dialog">${ICON_INFO}${esc(t.details)}</button>
       <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener nofollow noreferrer" aria-label="${esc(t.visit)} ${esc(d.name)} (${esc(t.newTab)})">${ICON_EXT}${esc(t.visit)}</a>
       <button type="button" class="ghost" data-copy="${esc(d.url)}" aria-label="${esc(t.copySiteAria)}">${ICON_COPY}<span>${esc(t.copy)}</span></button>
     </div>
   </article>`;
+}
+// Details panel: service facts plus a sample request shape. The sample is text only; it is never sent.
+function sampleFor(d){
+  if(!d.base)return "";
+  const body={"model":"<model-id>","messages":[{"role":"user","content":"Hello"}]};
+  const BS="\\", NL="\n";
+  return [
+    `curl ${d.base}/chat/completions`,
+    `  -H "Authorization: Bearer $API_KEY"`,
+    `  -H "Content-Type: application/json"`,
+    `  -d '${JSON.stringify(body)}'`
+  ].join(BS+NL);
+}
+function detailHtml(d){
+  const t=I18N[lang], e=lang==="en"&&d.en?d.en:null;
+  const L=k=>(e&&e[k])||d[k]||"";
+  const sample=sampleFor(d);
+  const row=(k,v)=>v?`<dt>${esc(k)}</dt><dd>${v}</dd>`:"";
+  return `<div class="d-head"><div class="logo" style="--h:${hueFor(d.name)}" aria-hidden="true">${esc(monogram(d.name))}</div><h3 id="detail-title">${esc(d.name)}</h3><button type="button" class="d-close" data-close aria-label="${esc(t.close)}">✕</button></div>
+    <dl>
+      ${row(t.dSite,`<a href="${esc(d.url)}" target="_blank" rel="noopener nofollow noreferrer"><code>${esc(d.url)}</code></a>`)}
+      ${row(t.dApi,d.base?`<code>${esc(d.base)}</code>`:"")}
+      ${row(t.dDocs,d.docs?`<a href="${esc(d.docs)}" target="_blank" rel="noopener noreferrer"><code>${esc(d.docs)}</code></a>`:"")}
+      ${row(t.dCat,esc(catLabel(d.cat)))}
+      ${row(t.dSrc,esc(d.cat==="مستندات رسمی"?t.srcOfficial:t.srcListed))}
+      ${row(t.dIr,d.ir?`<span class="badge ir ir-${esc(d.ir)}" title="${esc(L("irNote"))}"><span class="ir-q" aria-hidden="true">?</span>${esc(IR[d.ir][lang==="fa"?0:1])}</span> <small>${esc(L("irNote"))}</small>`:"")}
+      ${row(t.dTags,d.tags&&d.tags.length?d.tags.map(tg=>`<button type="button" class="tag" data-tag="${esc(tg)}">${esc(tagLabel(tg))}</button>`).join(" "):"")}
+    </dl>
+    ${sample?`<div class="sample-head"><span class="kv-label">${esc(t.sampleTitle)}</span><button type="button" class="copybtn" data-copy="${esc(sample)}" aria-label="${esc(t.copy)} ${esc(t.sampleTitle)}">${ICON_COPY}<span>${esc(t.copy)}</span></button></div><pre class="sample" dir="ltr" lang="en">${esc(sample)}</pre>`:d.base?"":`<p class="sample-note">${esc(t.sampleNoApi)}</p>`}
+    ${sample?`<p class="sample-note">${esc(t.sampleNote)}</p>`:""}
+    <button type="button" class="ghost" data-close>${esc(t.close)}</button>`;
+}
+let detailFocus=null, detailId="";
+function openDetail(id){
+  const d=DATA.find(x=>x.id===id); if(!d)return;
+  detailFocus=document.activeElement; detailId=id;
+  $("#detail-body").innerHTML=detailHtml(d);
+  $("#detail").hidden=false;
+  document.body.style.overflow="hidden";
+  const c=$("#detail-body").querySelector("[data-close]"); if(c)c.focus();
+}
+function closeDetail(){
+  if($("#detail").hidden)return;
+  $("#detail").hidden=true;
+  $("#detail-body").innerHTML="";
+  detailId="";
+  document.body.style.overflow="";
+  if(detailFocus&&detailFocus.isConnected)detailFocus.focus({preventScroll:true});
+  detailFocus=null;
 }
 function sortList(list){
   if(sortBy==="name") return [...list].sort((a,b)=>a.name.localeCompare(b.name,"en",{sensitivity:"base"}));
@@ -867,6 +957,11 @@ function applyLang(){
   $("#fa").classList.toggle("on",lang==="fa"); $("#en").classList.toggle("on",lang==="en");
   $("#fa").setAttribute("aria-pressed",String(lang==="fa")); $("#en").setAttribute("aria-pressed",String(lang==="en"));
   renderStats(); renderChips(); renderApiOnly(); renderOverview(); render();
+  // An open details panel must follow the language switch too.
+  if(detailId&&!$("#detail").hidden){
+    const d=DATA.find(x=>x.id===detailId);
+    if(d)$("#detail-body").innerHTML=detailHtml(d);
+  }
 }
 function resetAll(){
   q=""; $("#q").value=""; $("#clr").hidden=true; cat="*"; apiOnly=false; tagFilter="";
@@ -890,8 +985,11 @@ document.addEventListener("toggle",e=>{
   if(dt.open)openTags.add(id);else openTags.delete(id);
 },true);
 document.addEventListener("click",e=>{
+  const dt=e.target.closest("[data-detail]");
+  if(dt){openDetail(dt.dataset.detail);return;}
+  if(e.target.closest("[data-close]")){closeDetail();return;}
   const tg=e.target.closest("[data-tag]");
-  if(tg){tagFilter=tagFilter===tg.dataset.tag?"":tg.dataset.tag;navMode="push";render();return;}
+  if(tg){if(tg.closest("#detail"))closeDetail();tagFilter=tagFilter===tg.dataset.tag?"":tg.dataset.tag;navMode="push";render();return;}
   if(e.target.closest("[data-tagclear]")){tagFilter="";navMode="push";render();return;}
   const r=e.target.closest("[data-reset]");
   if(r){e.preventDefault();resetAll();$("#q").focus();return;}
@@ -935,8 +1033,13 @@ document.addEventListener("keydown",e=>{
   }
 });
 $("#shortcuts-close").addEventListener("click",()=>{$("#shortcuts").hidden=true;$("#q").focus();});
+$("#detail").addEventListener("click",e=>{if(e.target.id==="detail")closeDetail();});
 $("#shortcuts").addEventListener("click",e=>{if(e.target.id==="shortcuts")$("#shortcuts").hidden=true;});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#shortcuts").hidden){$("#shortcuts").hidden=true;$("#q").focus();}});
+document.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  if(!$("#detail").hidden){closeDetail();return;}
+  if(!$("#shortcuts").hidden){$("#shortcuts").hidden=true;$("#q").focus();}
+});
 // Shareable state: ?q=…&cat=…&api=1&sort=…&lang=en
 readUrlState();
 applyLang();
@@ -970,7 +1073,7 @@ function readUrlState(){
     lastUrlState=null;
   }catch(e){}
 }
-addEventListener("popstate",()=>{clearTimeout(qTimer);readUrlState();applyLang();
+addEventListener("popstate",()=>{clearTimeout(qTimer);closeDetail();readUrlState();applyLang();
   // The browser can restore the old form value after popstate; put ours back.
   setTimeout(()=>{$("#q").value=q;$("#clr").hidden=!q.trim();},0);});
 </script>
