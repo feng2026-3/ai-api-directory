@@ -16,13 +16,14 @@
 - شمارنده نتیجه با `aria-live` و حالت خالی گویا: عبارت جست‌وجو، یک نکته و دکمه‌ی پاک‌سازی.
 
 ### مرور داده‌ها
-- کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات و دکمه‌های بازدید و کپی.
+- کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، خط «مناسب برای» (کاربر مناسب هر سرویس)، ردیف تگ‌های کلیک‌پذیر، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات و دکمه‌های بازدید و کپی.
+- تگ‌ها از داده‌ها ساخته می‌شوند (چند مدل، پلن رایگان، اعتبار هدیه، کدنویسی، واسط، تأییدنشده و…) و هر کدام برچسب دوزبانه دارند. کلیک روی تگ فهرست را فیلتر می‌کند، تگ فعال به URL اضافه می‌شود (`?tag=…`) و با چیپ بالای فهرست یا کلیک دوباره پاک می‌شود.
 - بخش «سرویس‌ها در یک نگاه»: چهار شاخص کلیدی، میله‌های سهم دسته‌بندی‌ها و حلقه‌ی درصد سرویس‌های دارای نشانی API.
 - آمار هیرو مستقیماً از داده‌ها محاسبه می‌شود، نه دستی.
 
 ### هم‌رسانی و میان‌برها
 - نشانی اشتراک‌پذیر: جست‌وجو، دسته، فیلتر API، ترتیب و زبان در URL نگه داشته می‌شوند و با باز کردن لینک همان نما برمی‌گردد:
-  `?q=open&cat=…&api=1&sort=api&lang=en`
+  `?q=open&cat=…&api=1&tag=coding&sort=api&lang=en`
 - میان‌برها: `/` جست‌وجو را فوکوس می‌کند، `Esc` فقط عبارت جست‌وجو را پاک می‌کند (فیلترها می‌مانند)، `←/→` دسته‌ی بعدی یا قبلی را انتخاب می‌کند، `L` زبان را عوض می‌کند، `T` به بالای صفحه می‌رود و `?` راهنمای میان‌برها را باز می‌کند. میان‌برها وقتی در کادر ورودی هستید غیرفعال‌اند.
 - دکمه‌ی «بالا» بعد از اسکرول، با حلقه‌ی درصد پیشرفت خواندن صفحه، و توست برای نتیجه‌ی کپی.
 
@@ -47,11 +48,13 @@
 | `url` | نشانی سایت (https یا http) |
 | `cat` | «مستندات رسمی» یا «پرووایدرهای معرفی‌شده» |
 | `short`, `desc` | توضیح کوتاه و کامل (فارسی) |
+| `fit` | جمله‌ی «مناسب برای»: سرویس چه هست و برای چه کسی خوب است |
+| `tags` | شناسه‌های تگ (کلیدهای `TAGS`؛ هر تگ برچسب فارسی و انگلیسی دارد) |
 | `offer`, `risk` | شرایط اعلام‌شده و نکته ایمنی (فارسی) |
 | `base` | نشانی API، در صورت وجود (فقط https) |
 | `docs` | لینک مستندات، در صورت وجود |
 | `verified` | آیا مورد از مستندات رسمی آمده |
-| `en` | همان متن‌های کوتاه، کامل، شرایط، ایمنی و یادداشت به انگلیسی |
+| `en` | همان متن‌های کوتاه، کامل، شرایط، ایمنی، «مناسب برای» و یادداشت به انگلیسی |
 | `status`, `note` | یادداشت داخلی (در کارت رندر نمی‌شوند) |
 
 برای افزودن سرویس، یک آبجکت به `DATA` اضافه کنید و `python3 -m unittest discover -s tests` را اجرا کنید.
@@ -82,9 +85,9 @@ python3 -m unittest discover -s tests -v
 
 ## English
 
-A bilingual, responsive directory of AI API providers. Search works across names, domains, API and docs addresses, descriptions, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
+A bilingual, responsive directory of AI API providers. Each card shows a short "Best for" line (what the service is and who it suits) and a row of clickable tags (multi-model, free tier, gift credit, coding, relay, unconfirmed…), each with a Persian and English label; a tag filters the list and is kept in the URL (`?tag=`). Search works across names, domains, API and docs addresses, descriptions, best-for lines, tag labels, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
 
-Search terms are highlighted in card names and descriptions, and the empty state echoes the query with a hint. Keyboard shortcuts: `/` focuses search, `Esc` clears it, `←/→` change category, `L` switches language, `T` goes to the top and `?` opens the shortcut help dialog. The back-to-top button draws your read progress as a ring. Hero numbers count up on first paint, and cards animate on first load, category change and language change. Card hover, card motion, counting and the progress ring all stop under `prefers-reduced-motion`. Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
+Search terms are highlighted in card names and descriptions, and the empty state echoes the query with a hint. Keyboard shortcuts: `/` focuses search, `Esc` clears it, `←/→` change category, `L` switches language, `T` goes to the top and `?` opens the shortcut help dialog. The back-to-top button draws your read progress as a ring. Hero numbers count up on first paint, and cards ease in on first load, category change and language change, with their sections following in a short stagger. Card hover, card motion, counting and the progress ring all stop under `prefers-reduced-motion`. Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
 
 **[Live site](https://matrixteam.cv/ai-api-directory/)**
 
