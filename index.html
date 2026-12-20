@@ -146,6 +146,48 @@ html[lang="fa"] .section-eyebrow{letter-spacing:0;font-size:12px;font-weight:700
 .clr{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--muted);font-size:15px;transition:background .15s,color .15s}
 .clr:hover{background:#26292e;color:#fff}
 .filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sort{position:relative;display:inline-flex;align-items:center;gap:7px;flex:none;font-size:11.5px;color:var(--dim);background:#181a1d;border:1px solid #2c2f34;border-radius:10px;padding:0 10px;min-height:36px}
+.sort select{appearance:none;-webkit-appearance:none;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;font-weight:600;padding:8px 20px 8px 0;cursor:pointer;outline:none;max-width:170px}
+html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
+.sort select option{background:#181a1d;color:var(--txt)}
+.sort svg{position:absolute;inset-inline-end:9px;width:13px;height:13px;stroke:var(--dim);fill:none;stroke-width:2.2;pointer-events:none}
+.sort:focus-within{border-color:#23c55e;box-shadow:0 0 0 3px rgba(39,214,107,.16)}
+.sort-lbl{color:var(--dim);white-space:nowrap}
+@media(max-width:720px){.sort{flex:1 1 auto;justify-content:space-between}.sort select{flex:1;max-width:none}}
+
+/* Providers overview */
+.providers{padding-bottom:54px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:13px}
+.kpi-card{background:linear-gradient(180deg,#18191d,#141518);border:1px solid #2b2d32;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.kpi-card b{font-size:24px;line-height:1.3;color:var(--bright);font-weight:800}
+.kpi-card span{font-size:11.5px;color:var(--dim);line-height:1.6}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px}
+.panel{background:linear-gradient(180deg,#18191d,#141518);border:1px solid #2b2d32;border-radius:14px;padding:16px 18px;min-width:0}
+.panel h3{margin:0 0 12px;font-size:12.5px;font-weight:800;color:var(--txt);letter-spacing:.01em}
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:12px}
+.bar-row .lbl{color:var(--muted);display:flex;align-items:center;gap:7px;min-width:0}
+.bar-row .lbl i{width:8px;height:8px;border-radius:2px;background:var(--green);flex:none}
+.bar-row .lbl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-row .val{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.bar-track{grid-column:1/-1;height:7px;border-radius:999px;background:#22252a;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green2),var(--green));transition:width .4s ease}
+.bar-row:nth-child(2) .lbl i{background:var(--amber)}
+.bar-row:nth-child(2) .bar-fill{background:linear-gradient(90deg,#a87520,var(--amber))}
+.donut-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut{--p:73;width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),#2a2d33 0);position:relative}
+.donut::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#17181c}
+.donut span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.25}
+.donut b{font-size:19px;color:var(--txt)}
+.donut small{font-size:10px;color:var(--dim)}
+.legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:12px;min-width:0}
+.legend li{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.legend li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend b{color:var(--txt);font-variant-numeric:tabular-nums;direction:ltr}
+.sw{width:9px;height:9px;border-radius:3px;flex:none}
+.sw-on{background:var(--green)} .sw-off{background:#3a3e42}
+@media(max-width:980px){.split{grid-template-columns:1fr}}
+@media(max-width:720px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi-card{padding:12px 13px}.kpi-card b{font-size:20px}.providers{padding-bottom:40px}}
 .chips{display:flex;gap:7px;flex:1 1 auto;min-width:0;overflow-x:auto;padding:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:12.5px;font-weight:600;padding:8px 13px;min-height:36px;border-radius:10px;background:#181a1d;border:1px solid #2c2f34;color:var(--muted);transition:border-color .15s,color .15s,background .15s}
@@ -339,6 +381,11 @@ footer p{margin:0}
     <div class="filter-row">
       <div class="chips" id="chips" role="group" aria-label="فیلتر دسته‌بندی"></div>
       <button id="apiOnly" type="button" class="chip toggle" aria-pressed="false"></button>
+      <label class="sort"><span class="sort-lbl" data-i18n="sortLabel">ترتیب</span><select id="sort">
+        <option value="default" data-i18n="sortDefault">پیش‌فرض</option>
+        <option value="name" data-i18n="sortName">نام (الفبا)</option>
+        <option value="api" data-i18n="sortApi">دارای نشانی API</option>
+      </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
     </div>
   </div>
 
@@ -347,6 +394,20 @@ footer p{margin:0}
     <button type="button" class="linkbtn" id="reset" data-reset hidden>پاک کردن فیلترها</button>
   </div>
   <section class="grid" id="grid" aria-label="فهرست ارائه‌دهندگان"></section>
+
+  <section class="providers" id="providers" aria-labelledby="providers-title">
+    <div class="section-title"><div><span class="section-eyebrow" data-i18n="provEyebrow">یک نگاه به داده‌ها</span><h2 id="providers-title" data-i18n="provTitle">سرویس‌ها در یک نگاه</h2><p data-i18n="provSub">دسته‌بندی، وضعیت نشانی API و دامنه‌ها.</p></div><span class="section-symbol" aria-hidden="true">◈</span></div>
+    <div class="kpi">
+      <div class="kpi-card"><b id="k-total">۴۱</b><span data-i18n="kpiTotal">سرویس فهرست‌شده</span></div>
+      <div class="kpi-card"><b id="k-api">۳۰</b><span data-i18n="kpiApi">با نشانی API</span></div>
+      <div class="kpi-card"><b id="k-http">۲۲</b><span data-i18n="kpiHttp">پیوند HTTP</span></div>
+      <div class="kpi-card"><b id="k-official">۴</b><span data-i18n="kpiOfficial">مستندات رسمی</span></div>
+    </div>
+    <div class="split">
+      <div class="panel"><h3 data-i18n="catTitle">دسته‌بندی‌ها</h3><div class="bars" id="cat-bars"></div></div>
+      <div class="panel"><h3 data-i18n="apiTitle">وضعیت نشانی API</h3><div class="donut-row"><div class="donut" id="donut" role="img"><span><b id="donut-n">۳۰</b><small data-i18n="apiYes">دارد</small></span></div><ul class="legend"><li><i class="sw sw-on"></i><span data-i18n="apiYesLong">نشانی API ثبت‌شده</span><b id="lg-api">۳۰</b></li><li><i class="sw sw-off"></i><span data-i18n="apiNo">بدون نشانی API</span><b id="lg-noapi">۱۱</b></li></ul></div></div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -386,6 +447,12 @@ const I18N = {
     clearAria:"پاک کردن جست‌وجو",
     chipsAria:"فیلتر دسته‌بندی",
     all:"همه", apiOnly:"فقط دارای نشانی API", reset:"پاک کردن فیلترها",
+    sortLabel:"ترتیب", sortDefault:"پیش‌فرض", sortName:"نام (الفبا)", sortApi:"دارای نشانی API",
+    provEyebrow:"یک نگاه به داده‌ها", provTitle:"سرویس‌ها در یک نگاه", provSub:"دسته‌بندی، وضعیت نشانی API و دامنه‌ها.",
+    kpiTotal:"سرویس فهرست‌شده", kpiApi:"با نشانی API", kpiHttp:"پیوند HTTP", kpiOfficial:"مستندات رسمی",
+    catTitle:"دسته‌بندی‌ها", apiTitle:"وضعیت نشانی API", apiYes:"دارد", apiYesLong:"نشانی API ثبت‌شده", apiNo:"بدون نشانی API",
+    donutAria:(a,t,p)=>`${a} از ${t} سرویس نشانی API دارند (${p} درصد)`,
+    resultOne:"سرویس پیدا شد",
     res:n=>`نمایش ${n} سرویس`,
     resFiltered:(n,t)=>`نمایش ${n} از ${t} سرویس`,
     emptyTitle:"نتیجه‌ای پیدا نشد",
@@ -423,6 +490,12 @@ const I18N = {
     clearAria:"Clear search",
     chipsAria:"Category filter",
     all:"All", apiOnly:"With API address only", reset:"Clear filters",
+    sortLabel:"Sort", sortDefault:"Default", sortName:"Name (A–Z)", sortApi:"With API address",
+    provEyebrow:"A LOOK AT THE DATA", provTitle:"Providers at a glance", provSub:"Categories, API address status and domains.",
+    kpiTotal:"services listed", kpiApi:"with API address", kpiHttp:"HTTP links", kpiOfficial:"official docs",
+    catTitle:"Categories", apiTitle:"API address status", apiYes:"yes", apiYesLong:"API address listed", apiNo:"No API address",
+    donutAria:(a,t,p)=>`${a} of ${t} services have an API address (${p} percent)`,
+    resultOne:"service found",
     res:n=>`Showing ${n} services`,
     resFiltered:(n,t)=>`Showing ${n} of ${t} services`,
     emptyTitle:"No results found",
@@ -439,7 +512,7 @@ const I18N = {
 };
 const CATS_EN = {"مستندات رسمی":"Official documentation","پرووایدرهای معرفی‌شده":"Community-listed providers"};
 const CATS_FA = {"مستندات رسمی":"مستندات رسمی","پرووایدرهای معرفی‌شده":"ارائه‌دهنده‌های معرفی‌شده"};
-let lang="fa", cat="*", q="", apiOnly=false;
+let lang="fa", cat="*", q="", apiOnly=false, sortBy="default";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
@@ -521,8 +594,27 @@ function card(d){
     </div>
   </article>`;
 }
+function sortList(list){
+  if(sortBy==="name") return [...list].sort((a,b)=>a.name.localeCompare(b.name,"en",{sensitivity:"base"}));
+  if(sortBy==="api") return [...list].sort((a,b)=>(b.base?1:0)-(a.base?1:0)||a.name.localeCompare(b.name,"en",{sensitivity:"base"}));
+  return list;
+}
+function renderOverview(){
+  const t=I18N[lang], http=DATA.filter(d=>String(d.url).startsWith("http://")).length;
+  const api=DATA.filter(d=>d.base).length, total=DATA.length, off=DATA.filter(d=>d.cat==="مستندات رسمی").length;
+  $("#k-total").textContent=fmt(total); $("#k-api").textContent=fmt(api);
+  $("#k-http").textContent=fmt(http); $("#k-official").textContent=fmt(off);
+  $("#cat-bars").innerHTML=cats
+    .map(c=>{const n=DATA.filter(d=>d.cat===c).length; const pct=total?Math.round(n/total*100):0;
+      return `<div class="bar-row"><span class="lbl"><i aria-hidden="true"></i><span>${esc(catLabel(c))}</span></span><span class="val">${fmt(n)} · ${pct}%</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:${pct}%"></span></span></div>`}).join("");
+  const p=total?Math.round(api/total*100):0;
+  $("#donut").style.setProperty("--p",p);
+  $("#donut").setAttribute("aria-label",t.donutAria(fmt(api),fmt(total),fmt(p)));
+  $("#donut-n").textContent=fmt(api);
+  $("#lg-api").textContent=fmt(api); $("#lg-noapi").textContent=fmt(total-api);
+}
 function render(){
-  const t=I18N[lang], list=DATA.filter(match), total=DATA.length;
+  const t=I18N[lang], list=sortList(DATA.filter(match)), total=DATA.length;
   $("#count").textContent=list.length===total?t.res(fmt(list.length)):t.resFiltered(fmt(list.length),fmt(total));
   $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3><p>${esc(t.empty)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
   $("#reset").hidden=!(q.trim()||cat!=="*"||apiOnly);
@@ -545,7 +637,7 @@ function applyLang(){
   $(".langbtn").setAttribute("aria-label",t.langAria);
   $("#fa").classList.toggle("on",lang==="fa"); $("#en").classList.toggle("on",lang==="en");
   $("#fa").setAttribute("aria-pressed",String(lang==="fa")); $("#en").setAttribute("aria-pressed",String(lang==="en"));
-  renderStats(); renderChips(); renderApiOnly(); render();
+  renderStats(); renderChips(); renderApiOnly(); renderOverview(); render();
 }
 function resetAll(){
   q=""; $("#q").value=""; $("#clr").hidden=true; cat="*"; apiOnly=false;
@@ -553,6 +645,7 @@ function resetAll(){
 }
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.v;renderChips();render();});
 $("#apiOnly").addEventListener("click",()=>{apiOnly=!apiOnly;renderApiOnly();render();});
+$("#sort").addEventListener("change",e=>{sortBy=e.target.value;render();});
 $("#q").addEventListener("input",e=>{q=e.target.value;$("#clr").hidden=!q.trim();render();});
 $("#q").addEventListener("keydown",e=>{if(e.key==="Escape"&&q){e.preventDefault();resetAll();}});
 $("#clr").addEventListener("click",()=>{q="";$("#q").value="";$("#clr").hidden=true;render();$("#q").focus();});
