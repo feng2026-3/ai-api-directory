@@ -16,7 +16,7 @@
 - شمارنده نتیجه با `aria-live` و حالت خالی گویا: عبارت جست‌وجو، یک نکته و دکمه‌ی پاک‌سازی.
 
 ### مرور داده‌ها
-- کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات، توضیح بیشتر و دکمه‌های بازدید و کپی.
+- کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات و دکمه‌های بازدید و کپی.
 - بخش «سرویس‌ها در یک نگاه»: چهار شاخص کلیدی، میله‌های سهم دسته‌بندی‌ها و حلقه‌ی درصد سرویس‌های دارای نشانی API.
 - آمار هیرو مستقیماً از داده‌ها محاسبه می‌شود، نه دستی.
 
@@ -84,7 +84,7 @@ python3 -m unittest discover -s tests -v
 
 A bilingual, responsive directory of AI API providers. Search works across names, domains, API and docs addresses, descriptions, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
 
-Search terms are highlighted in card names and descriptions, and the empty state echoes the query with a hint. Keyboard shortcuts: `/` focuses search, `Esc` clears it, `←/→` change category, `L` switches language, `T` goes to the top and `?` opens the shortcut help dialog. The back-to-top button draws your read progress as a ring. Card hover, details reveal and the progress ring all stop under `prefers-reduced-motion`. Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
+Search terms are highlighted in card names and descriptions, and the empty state echoes the query with a hint. Keyboard shortcuts: `/` focuses search, `Esc` clears it, `←/→` change category, `L` switches language, `T` goes to the top and `?` opens the shortcut help dialog. The back-to-top button draws your read progress as a ring. Hero numbers count up on first paint, and cards animate on first load, category change and language change. Card hover, card motion, counting and the progress ring all stop under `prefers-reduced-motion`. Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
 
 **[Live site](https://matrixteam.cv/ai-api-directory/)**
 

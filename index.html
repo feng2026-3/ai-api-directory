@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 input{font:inherit}
 img,svg{display:block}
 ::selection{background:rgba(39,214,107,.55);color:#04120a}
-:where(a,button,input,summary):focus-visible{outline:2px solid #5ee89a!important;outline-offset:3px;box-shadow:0 0 0 5px rgba(39,214,107,.2)}
+:where(a,button,input):focus-visible{outline:2px solid #5ee89a!important;outline-offset:3px;box-shadow:0 0 0 5px rgba(39,214,107,.2)}
 .wrap{width:min(100% - 48px,1280px);margin-inline:auto}
 .skip{position:fixed;inset-inline-start:16px;top:-70px;z-index:60;background:#0f2a1b;color:#dffbea;border:1px solid #2f7d51;padding:9px 15px;border-radius:10px;font-size:12.5px;font-weight:700;transition:top .18s}
 .skip:focus{top:12px}
@@ -71,7 +71,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(16,17,19,.9);backdro
 .brand .mark{width:40px;height:40px;flex:none;border-radius:13px;background:linear-gradient(145deg,#123422,#0c1f16);border:1px solid #1f6f40;box-shadow:0 0 24px rgba(39,214,107,.14);display:grid;place-items:center}
 .brand svg{width:22px;height:22px;fill:none;stroke:#45ea85;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .brand-text{display:flex;flex-direction:column;min-width:0;line-height:1.35}
-.brand-text strong{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-text strong{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .brand-text small{direction:ltr;text-align:start;font:700 9px/1.5 system-ui,sans-serif;letter-spacing:.12em;color:#89948e;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[dir="rtl"] .brand-text small{text-align:end}
 .langbtn{display:flex;gap:4px;flex:none;background:#1a1c1f;border:1px solid #2c2f34;border-radius:11px;padding:3px}
@@ -96,7 +96,8 @@ html[dir="rtl"] .brand-text small{text-align:end}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero h1{font-size:clamp(27px,3.7vw,45px);margin:18px 0 12px;line-height:1.4;letter-spacing:-.02em;font-weight:800;color:#fff;text-wrap:balance}
 .hero h1 em{font-style:normal;color:#a8ffca}
-.hero p.lead{max-width:620px;margin:0;color:#e2f6e9;font-size:14.5px;line-height:1.95}
+.hero p.lead{max-width:620px;margin:0;color:#e2f6e9;font-size:14.5px;line-height:1.95;text-wrap:pretty}
+:lang(fa) .hero p.lead{line-height:2.1}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .hero-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:11px;padding:0 20px;font-weight:800;font-size:13px;transition:transform .2s,background .2s,border-color .2s}
 .hero-action:hover{transform:translateY(-2px)}
@@ -107,7 +108,7 @@ html[dir="rtl"] .brand-text small{text-align:end}
 .hero-action:focus-visible{outline-color:#fff!important;box-shadow:0 0 0 5px rgba(255,255,255,.22)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:24px;max-width:620px}
 .stat{background:rgba(3,20,10,.46);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0;backdrop-filter:blur(4px)}
-.stat b{color:#fff;font-size:19px;font-weight:800;line-height:1.4}
+.stat b{color:#fff;font-size:19px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums}
 .stat span{color:#cfe9db;font-size:11px;line-height:1.55}
 .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#d8f2e3;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 11px}
@@ -225,6 +226,8 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;padding-bottom:44px}
 .card{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--radius);border:1px solid #2b2d32;background:linear-gradient(180deg,#18191d,#141518);box-shadow:0 10px 25px rgba(0,0,0,.14);transition:border-color .2s,transform .2s,box-shadow .2s}
 .grid.anim .card{animation:cardIn .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:min(calc(var(--i,0)*24ms),300ms)}
+.grid.cat .card{animation:catIn .34s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:min(calc(var(--i,0)*18ms),220ms)}
+@keyframes catIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 @keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @media(hover:hover) and (pointer:fine){
   .card:hover{border-color:#1e8a4d;transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.4)}
@@ -257,15 +260,7 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .docs-link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12.5px;font-weight:600;color:#7ef0a8;padding:2px 0;line-height:1.8}
 .docs-link:hover{text-decoration:underline;text-underline-offset:4px}
 .docs-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-details{font-size:12.5px;color:var(--dim)}
-details summary{cursor:pointer;color:var(--bright);list-style:none;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"▾";font-size:10px;transition:transform .2s}
-details[open] summary::after{transform:rotate(180deg)}
-details p{margin:8px 0 0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:190px;overflow:auto;line-height:1.9;color:var(--muted)}
 @media(prefers-reduced-motion:no-preference){
-details[open] p{animation:reveal .26s cubic-bezier(.2,.7,.2,1)}
-@keyframes reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .card{transition:border-color .2s,transform .2s,box-shadow .2s}
 }
 @media(prefers-reduced-motion:reduce){.card:hover{transform:none}}
@@ -282,8 +277,8 @@ details[open] p{animation:reveal .26s cubic-bezier(.2,.7,.2,1)}
 .modal-card{width:min(100%,380px);padding:22px;border-radius:18px;border:1px solid var(--line2);background:#15171b;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:popIn .22s cubic-bezier(.2,.7,.2,1)}
 .modal-card h3{margin:0 0 12px;font-size:16px}
 .modal-card ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:13.5px;color:var(--muted)}
-.modal-card li{display:flex;align-items:center;gap:8px}
-.modal-card kbd{min-width:22px;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);background:#0f1013;color:var(--txt);font:600 12px/1.6 inherit;text-align:center}
+.modal-card li{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.modal-card kbd{min-width:22px;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);background:#0f1013;color:var(--txt);font-family:inherit;font-size:12px;font-weight:600;line-height:1.6;text-align:center}
 .modal-card .ghost{width:100%}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
@@ -359,7 +354,6 @@ footer p{margin:0}
   .btn{min-height:42px}
   .up{width:48px;height:48px}
   .sort{min-height:40px}
-  details summary{min-height:36px}
   .linkbtn{min-height:40px}
 }
 @media(max-width:380px){
@@ -509,7 +503,7 @@ const I18N = {
     langAria:"انتخاب زبان",
     skip:"رفتن به محتوای اصلی",
     h1:'پیدا کردن <em>API هوش مصنوعی</em>، ساده و شفاف',
-    sub:"ارائه‌دهندگان هوش مصنوعی را جست‌وجو کنید، شرایط اعلام‌شده و نکات ایمنی هرکدام را ببینید و نشانی API را در صورت وجود کپی کنید — با برچسب‌گذاری شفاف مستندات رسمی و موارد تست‌نشده.",
+    sub:"ارائه‌دهندگان هوش مصنوعی را جست‌وجو کنید، شرایط اعلام‌شده و نکات ایمنی هرکدام را ببینید و نشانی API را در صورت وجود کپی کنید. هر کارت می‌گوید داده از مستندات رسمی آمده یا از یک معرفی تست‌نشده.",
     browse:'مرور ارائه‌دهندگان <span aria-hidden="true">↙</span>',
     about:"نکات ایمنی",
     st1:"سرویس", st2:"مستندات رسمی", st3:"ارائه‌دهنده معرفی‌شده", st4:"نشانی API",
@@ -547,7 +541,7 @@ const I18N = {
     offerLabel:"شرایط اعلام‌شده", apiLabel:"نشانی API (تست‌نشده)", riskLabel:"نکته ایمنی",
     docs:"مستندات", visit:"بازدید سایت", copy:"کپی",
     copyApiAria:"کپی نشانی API", copySiteAria:"کپی نشانی سایت",
-    copied:"کپی شد", copyFailed:"کپی ناموفق بود", more:"توضیح بیشتر",
+    copied:"کپی شد", copyFailed:"کپی ناموفق بود",
     foot:"این صفحه صرفاً یک فهرست اطلاعاتی است و هیچ وابستگی یا تأییدی نسبت به سرویس‌های نام‌برده ندارد. مسئولیت استفاده بر عهده کاربر است.",
     upAria:"بازگشت به بالای صفحه"
   },
@@ -559,7 +553,7 @@ const I18N = {
     langAria:"Choose language",
     skip:"Skip to main content",
     h1:'Find the right <em>AI API</em>, clearly compared',
-    sub:"Search AI providers, review each stated offer and safety note, and copy the API address when available — with clear labels for official docs and untested listings.",
+    sub:"Search AI providers, review each stated offer and safety note, and copy the API address when available. Each card says whether it comes from official docs or an untested listing.",
     browse:'Browse providers <span aria-hidden="true">↗</span>',
     about:"Safety notes",
     st1:"services", st2:"official docs", st3:"listed providers", st4:"API addresses",
@@ -597,7 +591,7 @@ const I18N = {
     offerLabel:"Stated offer", apiLabel:"API address (untested)", riskLabel:"Safety note",
     docs:"Documentation", visit:"Visit site", copy:"Copy",
     copyApiAria:"Copy API address", copySiteAria:"Copy site URL",
-    copied:"Copied", copyFailed:"Copy failed", more:"More details",
+    copied:"Copied", copyFailed:"Copy failed",
     foot:"This page is an informational directory only. No affiliation with or endorsement of the listed services. Use at your own risk.",
     upAria:"Back to top"
   }
@@ -622,8 +616,8 @@ const ICON_DOC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2
 const ICON_CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
 const ICON_EMPTY='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2M8 11h6"/></svg>';
 const SEARCH=new Map(DATA.map(d=>{
-  const parts=[d.id,d.name,d.url,d.base,d.docs,d.short,d.desc,d.offer,d.risk,d.note,d.status,d.cat,CATS_FA[d.cat]||"",CATS_EN[d.cat]||""];
-  if(d.en) parts.push(d.en.short,d.en.desc,d.en.offer,d.en.risk,d.en.note);
+  const parts=[d.id,d.name,d.url,d.base,d.docs,d.short,d.desc,d.offer,d.risk,d.status,d.cat,CATS_FA[d.cat]||"",CATS_EN[d.cat]||""];
+  if(d.en) parts.push(d.en.short,d.en.desc,d.en.offer,d.en.risk);
   const t=normalize(parts.join(" "));
   return [d,{t,c:t.replace(/ /g,"")}];
 }));
@@ -637,11 +631,22 @@ function monogram(name){
   return (words[0][0]+words[1][0]).toUpperCase();
 }
 function hueFor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 138+(h%42)}
+// Count hero numbers up from 0 on the first paint, then just set them. Language changes restart from the current value.
+const statSeen=new Map();
+function countTo(el,n){
+  const key=el.id, to=Number(n), from=statSeen.has(key)?Number(statSeen.get(key)):0;
+  statSeen.set(key,to);
+  if(reduceMotion()||from===to){el.textContent=fmt(to);return}
+  const start=performance.now(), dur=650;
+  const step=now=>{const k=Math.min(1,(now-start)/dur), v=Math.round(from+(to-from)*(1-Math.pow(1-k,3)));
+    el.textContent=fmt(v); if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
 function renderStats(){
-  $("#s-total").textContent=fmt(DATA.length);
-  $("#s-official").textContent=fmt(DATA.filter(d=>d.cat==="مستندات رسمی").length);
-  $("#s-community").textContent=fmt(DATA.filter(d=>d.cat==="پرووایدرهای معرفی‌شده").length);
-  $("#s-api").textContent=fmt(DATA.filter(d=>d.base).length);
+  countTo($("#s-total"),DATA.length);
+  countTo($("#s-official"),DATA.filter(d=>d.cat==="مستندات رسمی").length);
+  countTo($("#s-community"),DATA.filter(d=>d.cat==="پرووایدرهای معرفی‌شده").length);
+  countTo($("#s-api"),DATA.filter(d=>d.base).length);
 }
 function renderChips(){
   const t=I18N[lang], box=$("#chips"), sc=box.scrollLeft, active=document.activeElement, focused=active&&active.classList.contains("chip")&&active.dataset.v?active.dataset.v:null;
@@ -696,7 +701,6 @@ function card(d,i){
     ${d.base?`<div class="box"><span class="kv-label">${esc(t.apiLabel)}</span><div class="api-row"><code dir="ltr">${esc(d.base)}</code><button type="button" class="copybtn" data-copy="${esc(d.base)}" aria-label="${esc(t.copyApiAria)}">${ICON_COPY}<span>${esc(t.copy)}</span></button></div></div>`:""}
     ${L("risk")?`<div class="box box-risk"><span class="kv-label">${esc(t.riskLabel)}</span>${esc(L("risk"))}</div>`:""}
     ${d.docs?`<a class="docs-link" href="${esc(d.docs)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.docs)} (${esc(t.newTab)})">${ICON_DOC}${esc(t.docs)}${ICON_EXT}</a>`:""}
-    ${d.note?`<details><summary>${esc(t.more)}</summary><p>${esc((e&&e.note)||d.note)}</p></details>`:""}
     <div class="cfoot">
       <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener nofollow noreferrer" aria-label="${esc(t.visit)} ${esc(d.name)} (${esc(t.newTab)})">${ICON_EXT}${esc(t.visit)}</a>
       <button type="button" class="ghost" data-copy="${esc(d.url)}" aria-label="${esc(t.copySiteAria)}">${ICON_COPY}<span>${esc(t.copy)}</span></button>
@@ -732,6 +736,7 @@ function render(){
   $("#grid").setAttribute("aria-busy","false");
   // Animate cards only on the first paint and on language change, not on every keystroke.
   $("#grid").classList.toggle("anim",firstRender||render.reason==="lang");
+  $("#grid").classList.toggle("cat",render.reason==="cat");
   firstRender=false; render.reason=null;
   $("#grid").innerHTML=list.length?list.map((d,i)=>card(d,i)).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3>${q.trim()?`<p class="qecho" dir="auto">${esc(t.emptyFor.replace("{q}",q.trim()))}</p>`:""}<p>${esc(t.empty)}</p><p class="qecho">${esc(t.emptyHint)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
   $("#reset").hidden=!(q.trim()||cat!=="*"||apiOnly||sortBy!=="default");
@@ -768,7 +773,7 @@ function resetAll(){
   sortBy="default"; $("#sort").value="default";
   renderChips(); renderApiOnly(); render();
 }
-$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.dataset.v===cat)return;cat=b.dataset.v;navMode="push";renderChips();render();const el=[...$("#chips").children].find(c=>c.dataset.v===cat);if(el)el.focus({preventScroll:true});});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.dataset.v===cat)return;cat=b.dataset.v;navMode="push";renderChips();render.reason="cat";render();const el=[...$("#chips").children].find(c=>c.dataset.v===cat);if(el)el.focus({preventScroll:true});});
 $("#apiOnly").addEventListener("click",()=>{apiOnly=!apiOnly;navMode="push";renderApiOnly();render();});
 $("#sort").addEventListener("change",e=>{sortBy=e.target.value;navMode="push";render();});
 let qTimer;
