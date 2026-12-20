@@ -12,7 +12,8 @@
 - جست‌وجوی زنده در نام، دامنه، نشانی سایت و API، مستندات، توضیحات، شرایط، نکات ایمنی و دسته‌بندی — در هر دو زبان.
 - نرمال‌سازی فارسی: «ي/ى → ی»، «ك → ک»، «أ/إ/آ → ا»، «ة → ه»، حذف اعراب و کسک‌ها (ZWNJ/ZWJ)، و تبدیل ارقام فارسی و عربی به لاتین. فاصله‌ها بی‌اثرند.
 - فیلتر دسته‌بندی با شمارنده، فیلتر «فقط دارای نشانی API» و مرتب‌سازی (پیش‌فرض، نام، اولویت به موارد دارای API).
-- شمارنده نتیجه با `aria-live` و پیام «نتیجه‌ای پیدا نشد» با دکمه‌ی پاک‌سازی.
+- هایلایت عبارت جست‌وجو در نام و توضیح هر کارت (با نرمال‌سازی فارسی هم جور می‌شود؛ متن داده همیشه escape می‌شود).
+- شمارنده نتیجه با `aria-live` و حالت خالی گویا: عبارت جست‌وجو، یک نکته و دکمه‌ی پاک‌سازی.
 
 ### مرور داده‌ها
 - کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات، توضیح بیشتر و دکمه‌های بازدید و کپی.
@@ -22,7 +23,7 @@
 ### هم‌رسانی و میان‌برها
 - نشانی اشتراک‌پذیر: جست‌وجو، دسته، فیلتر API، ترتیب و زبان در URL نگه داشته می‌شوند و با باز کردن لینک همان نما برمی‌گردد:
   `?q=open&cat=…&api=1&sort=api&lang=en`
-- `/` جست‌وجو را فوکوس می‌کند و `Esc` فقط عبارت جست‌وجو را پاک می‌کند (فیلترها می‌مانند).
+- میان‌برها: `/` جست‌وجو را فوکوس می‌کند، `Esc` فقط عبارت جست‌وجو را پاک می‌کند (فیلترها می‌مانند)، `←/→` دسته‌ی بعدی یا قبلی را انتخاب می‌کند، `L` زبان را عوض می‌کند، `T` به بالای صفحه می‌رود و `?` راهنمای میان‌برها را باز می‌کند. میان‌برها وقتی در کادر ورودی هستید غیرفعال‌اند.
 - دکمه‌ی «بالا» بعد از اسکرول، و توست برای نتیجه‌ی کپی.
 
 ## دسترس‌پذیری و عملکرد
@@ -82,7 +83,7 @@ python3 -m unittest discover -s tests -v
 
 A bilingual, responsive directory of AI API providers. Search works across names, domains, API and docs addresses, descriptions, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
 
-Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
+Search terms are highlighted in card names and descriptions, and the empty state echoes the query with a hint. Keyboard shortcuts: `/` focuses search, `Esc` clears it, `←/→` change category, `L` switches language, `T` goes to the top and `?` opens the shortcut help dialog. Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
 
 **[Live site](https://matrixteam.cv/ai-api-directory/)**
 

@@ -268,6 +268,18 @@ details p{margin:8px 0 0;background:var(--bg);border:1px solid var(--line);borde
 .empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 20px;border:1px dashed var(--line2);border-radius:var(--radius);color:var(--dim)}
 .empty svg{width:38px;height:38px;stroke:#4b7a61;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .empty h3{margin:4px 0 0;color:var(--txt);font-size:16px;font-weight:800}
+.empty .qecho{font-size:12.5px;color:var(--muted)}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(5,6,8,.66);backdrop-filter:blur(4px);animation:fadeIn .18s ease}
+.modal[hidden]{display:none}
+.modal-card{width:min(100%,380px);padding:22px;border-radius:18px;border:1px solid var(--line2);background:#15171b;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:popIn .22s cubic-bezier(.2,.7,.2,1)}
+.modal-card h3{margin:0 0 12px;font-size:16px}
+.modal-card ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:13.5px;color:var(--muted)}
+.modal-card li{display:flex;align-items:center;gap:8px}
+.modal-card kbd{min-width:22px;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);background:#0f1013;color:var(--txt);font:600 12px/1.6 inherit;text-align:center}
+.modal-card .ghost{width:100%}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+mark{background:rgba(39,214,107,.22);color:inherit;border-radius:4px;padding:0 2px;box-shadow:inset 0 -1px 0 rgba(39,214,107,.45)}
 .empty p{margin:0 0 6px;font-size:13px;max-width:420px}
 
 /* Footer */
@@ -419,7 +431,7 @@ footer p{margin:0}
     <div class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
       <input id="q" aria-label="جست‌وجو در نام، دامنه یا توضیحات" type="search" placeholder="جست‌وجو در نام، دامنه یا توضیحات…" autocomplete="off" spellcheck="false">
-      <span class="search-hint" aria-hidden="true"><kbd>/</kbd></span>
+      <span class="search-hint" id="kbd-hint" aria-hidden="true"><kbd>/</kbd></span>
       <button class="clr" id="clr" type="button" aria-label="پاک کردن جست‌وجو" hidden>✕</button>
     </div>
     <div class="filter-row">
@@ -438,6 +450,14 @@ footer p{margin:0}
     <button type="button" class="linkbtn" id="reset" data-reset data-i18n="reset" hidden>پاک کردن فیلترها</button>
   </div>
   <section class="grid" id="grid" aria-label="فهرست ارائه‌دهندگان"></section>
+
+  <div class="modal" id="shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" hidden>
+    <div class="modal-card">
+      <h3 id="shortcuts-title">میان‌برهای صفحه</h3>
+      <ul id="shortcuts-list"></ul>
+      <button type="button" class="ghost" id="shortcuts-close">بستن</button>
+    </div>
+  </div>
 
   <section class="providers" id="providers" aria-labelledby="providers-title">
     <div class="section-title"><div><span class="section-eyebrow" data-i18n="provEyebrow">یک نگاه به داده‌ها</span><h2 id="providers-title" data-i18n="provTitle">سرویس‌ها در یک نگاه</h2><p data-i18n="provSub">دسته‌بندی، وضعیت نشانی API و دامنه‌ها.</p></div><span class="section-symbol" aria-hidden="true">◈</span></div>
@@ -501,6 +521,13 @@ const I18N = {
     resFiltered:(n,t)=>`نمایش ${n} از ${t} سرویس`,
     emptyTitle:"نتیجه‌ای پیدا نشد",
     empty:"عبارت جست‌وجو یا فیلترها را تغییر دهید تا سرویس‌های بیشتری ببینید.",
+    emptyFor:"هیچ سرویسی با «{q}» جور نبود.",
+    emptyHint:"نکته: کلمه‌ی کوتاه‌تر یا بخشی از نام دامنه را امتحان کنید.",
+    sortAria:"ترتیب نمایش",
+    kbdHint:"میان‌برهای صفحه: ? برای راهنما",
+    scTitle:"میان‌برهای صفحه",
+    scList:["<kbd>/</kbd> جست‌وجو","<kbd>Esc</kbd> پاک کردن جست‌وجو","<kbd>←</kbd><kbd>→</kbd> دسته‌ی بعدی یا قبلی","<kbd>L</kbd> تغییر زبان","<kbd>T</kbd> رفتن به بالای صفحه","<kbd>?</kbd> همین راهنما"],
+    scClose:"بستن",
     emptyBtn:"پاک کردن جست‌وجو و فیلترها",
     verified:"تأییدشده", un:"تأییدنشده", httpBadge:"لینک HTTP",
     offerLabel:"شرایط اعلام‌شده", apiLabel:"نشانی API (تست‌نشده)", riskLabel:"نکته ایمنی",
@@ -544,6 +571,13 @@ const I18N = {
     resFiltered:(n,t)=>`Showing ${n} of ${t} services`,
     emptyTitle:"No results found",
     empty:"Change your search or filters to see more providers.",
+    emptyFor:"No service matched “{q}”.",
+    emptyHint:"Tip: try a shorter word or part of a domain name.",
+    sortAria:"Sort order",
+    kbdHint:"Page shortcuts: ? for help",
+    scTitle:"Page shortcuts",
+    scList:["<kbd>/</kbd> Search","<kbd>Esc</kbd> Clear search","<kbd>←</kbd><kbd>→</kbd> Previous or next category","<kbd>L</kbd> Switch language","<kbd>T</kbd> Back to top","<kbd>?</kbd> This help"],
+    scClose:"Close",
     emptyBtn:"Clear search and filters",
     verified:"Verified", un:"Untested", httpBadge:"HTTP link",
     offerLabel:"Stated offer", apiLabel:"API address (untested)", riskLabel:"Safety note",
@@ -608,6 +642,19 @@ function renderApiOnly(){
   b.setAttribute("aria-pressed",String(apiOnly));
   b.innerHTML=`${ICON_CHECK}<span>${esc(t.apiOnly)}</span><span class="n">${fmt(n)}</span>`;
 }
+// Wrap each query word inside already-escaped text. Text is escaped first, so no data reaches the HTML raw.
+function hl(text){
+  const t=String(text==null?"":text), words=q.trim().split(/\s+/).filter(Boolean).map(normalize).filter(Boolean);
+  if(!words.length)return esc(t);
+  const norm=normalize(t), ranges=[];
+  for(const w of words){let i=norm.indexOf(w);while(i!==-1){ranges.push([i,i+w.length]);i=norm.indexOf(w,i+w.length);}}
+  if(!ranges.length||norm.length!==t.length)return esc(t);
+  ranges.sort((a,b)=>a[0]-b[0]);
+  const merged=[];for(const r of ranges){const last=merged[merged.length-1];if(last&&r[0]<=last[1])last[1]=Math.max(last[1],r[1]);else merged.push([...r]);}
+  let out="",pos=0;
+  for(const [a,b] of merged){out+=esc(t.slice(pos,a))+"<mark>"+esc(t.slice(a,b))+"</mark>";pos=b;}
+  return out+esc(t.slice(pos));
+}
 function match(d,nq){
   if(cat!=="*"&&d.cat!==cat)return false;
   if(apiOnly&&!d.base)return false;
@@ -623,14 +670,14 @@ function card(d,i){
   return `<article class="card" style="--i:${i||0}" aria-labelledby="t-${esc(d.id)}">
     <div class="chead">
       <div class="logo" style="--h:${hue}" aria-hidden="true">${esc(monogram(d.name))}</div>
-      <div class="ctitle"><h3 id="t-${esc(d.id)}">${esc(d.name)}</h3><p><span dir="ltr">${esc(h)}</span>${sh?`<span class="sep" aria-hidden="true">·</span>${esc(sh)}`:""}</p></div>
+      <div class="ctitle"><h3 id="t-${esc(d.id)}">${hl(d.name)}</h3><p><span dir="ltr">${esc(h)}</span>${sh?`<span class="sep" aria-hidden="true">·</span>${esc(sh)}`:""}</p></div>
     </div>
     <div class="badges">
       <span class="badge b-cat">${esc(catLabel(d.cat))}</span>
       ${d.verified&&d.cat!=="مستندات رسمی"?`<span class="badge b-ok">${esc(t.verified)}</span>`:d.verified?"":`<span class="badge b-warn">${esc(t.un)}</span>`}
       ${http?`<span class="badge b-warn">${esc(t.httpBadge)}</span>`:""}
     </div>
-    <p class="desc">${esc(L("desc"))}</p>
+    <p class="desc">${hl(L("desc"))}</p>
     ${L("offer")?`<div class="box"><span class="kv-label">${esc(t.offerLabel)}</span>${esc(L("offer"))}</div>`:""}
     ${d.base?`<div class="box"><span class="kv-label">${esc(t.apiLabel)}</span><div class="api-row"><code dir="ltr">${esc(d.base)}</code><button type="button" class="copybtn" data-copy="${esc(d.base)}" aria-label="${esc(t.copyApiAria)}">${ICON_COPY}<span>${esc(t.copy)}</span></button></div></div>`:""}
     ${L("risk")?`<div class="box box-risk"><span class="kv-label">${esc(t.riskLabel)}</span>${esc(L("risk"))}</div>`:""}
@@ -672,7 +719,7 @@ function render(){
   // Animate cards only on the first paint and on language change, not on every keystroke.
   $("#grid").classList.toggle("anim",firstRender||render.reason==="lang");
   firstRender=false; render.reason=null;
-  $("#grid").innerHTML=list.length?list.map((d,i)=>card(d,i)).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3><p>${esc(t.empty)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
+  $("#grid").innerHTML=list.length?list.map((d,i)=>card(d,i)).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3>${q.trim()?`<p class="qecho" dir="auto">${esc(t.emptyFor.replace("{q}",q.trim()))}</p>`:""}<p>${esc(t.empty)}</p><p class="qecho">${esc(t.emptyHint)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
   $("#reset").hidden=!(q.trim()||cat!=="*"||apiOnly||sortBy!=="default");
   syncUrl();
 }
@@ -690,6 +737,8 @@ function applyLang(){
   const cd=document.getElementById("count"); if(cd)cd.setAttribute("lang",lang);
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n]; if(typeof v==="string")el.innerHTML=v;});
   $("#q").placeholder=t.ph; $("#q").setAttribute("aria-label",t.searchAria);
+  $("#sort").setAttribute("aria-label",t.sortAria);
+  $("#shortcuts-title").textContent=t.scTitle; $("#shortcuts-list").innerHTML=t.scList.map(x=>`<li>${x}</li>`).join(""); $("#shortcuts-close").textContent=t.scClose; $("#kbd-hint").setAttribute("aria-label",t.kbdHint); $("#kbd-hint").title=t.kbdHint;
   $("#clr").setAttribute("aria-label",t.clearAria);
   $("#chips").setAttribute("aria-label",t.chipsAria);
   $(".brand").setAttribute("aria-label",t.brandAria);
@@ -736,8 +785,21 @@ const reduceMotion=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("#up").addEventListener("click",()=>window.scrollTo({top:0,behavior:reduceMotion()?"auto":"smooth"}));
 addEventListener("scroll",()=>$("#up").classList.toggle("on",scrollY>520),{passive:true});
 document.addEventListener("keydown",e=>{
-  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;e.preventDefault();$("#q").focus();}
+  const tg=e.target, typing=tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName);
+  if(typing||tg&&tg.isContentEditable)return;
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$("#q").focus();return;}
+  if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();$("#shortcuts").hidden=false;$("#shortcuts-close").focus();return;}
+  if(e.key==="t"||e.key==="T"){e.preventDefault();window.scrollTo({top:0,behavior:reduceMotion()?"auto":"smooth"});return;}
+  if(e.key==="l"||e.key==="L"){e.preventDefault();$("#"+(lang==="fa"?"en":"fa")).click();return;}
+  const chips=[...$("#chips").querySelectorAll(".chip")];
+  if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&chips.length){
+    const cur=chips.findIndex(c=>c.dataset.v===cat), dir=(e.key==="ArrowRight")===(lang==="fa")?-1:1;
+    const next=chips[(cur+dir+chips.length)%chips.length]; next.click(); chips.find(c=>c.dataset.v===next.dataset.v)?.focus({preventScroll:true}); e.preventDefault();
+  }
 });
+$("#shortcuts-close").addEventListener("click",()=>{$("#shortcuts").hidden=true;$("#q").focus();});
+$("#shortcuts").addEventListener("click",e=>{if(e.target.id==="shortcuts")$("#shortcuts").hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#shortcuts").hidden){$("#shortcuts").hidden=true;$("#q").focus();}});
 // Shareable state: ?q=…&cat=…&api=1&sort=…&lang=en
 readUrlState();
 applyLang();
