@@ -218,7 +218,7 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .chip.toggle.on svg{display:block}
 .results-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;margin:14px 0}
 .count{margin:0;color:#9aa49e;font-size:13px}
-.linkbtn{color:var(--bright);font-size:12.5px;font-weight:600;padding:5px 8px;border-radius:8px}
+.linkbtn{color:var(--bright);font-size:12.5px;font-weight:600;padding:5px 8px;min-height:36px;border-radius:8px}
 .linkbtn:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Grid and cards */
@@ -279,6 +279,9 @@ footer p{margin:0}
 /* Toast and back-to-top */
 .toast{position:fixed;inset-inline:0;bottom:calc(22px + env(safe-area-inset-bottom));margin:auto;width:max-content;max-width:calc(100% - 32px);background:var(--green);color:var(--green-ink);font-weight:800;font-size:12.5px;padding:9px 18px;border-radius:999px;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none;z-index:60;text-align:center}
 .toast.on{opacity:1;transform:none}
+.toast.err{background:var(--amber);color:#231802}
+.copybtn.ok,.ghost.ok{border-color:#1e8a4d;color:#7ef0a8;background:#13271b}
+.copybtn.err,.ghost.err{border-color:var(--amber-line);color:#f2c66d}
 .up{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line2);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:50}
 .up.on{opacity:1;pointer-events:auto}
 .up:not(.on){visibility:hidden}
@@ -321,8 +324,22 @@ footer p{margin:0}
   .card{padding:16px}
   .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+@media(pointer:coarse), (max-width:720px){
+  .langbtn button{min-width:40px;min-height:38px}
+  .chip{min-height:40px}
+  .clr{width:38px;height:38px}
+  .copybtn,.ghost{min-height:40px}
+  .btn{min-height:42px}
+  .up{width:48px;height:48px}
+  .sort{min-height:40px}
+  details summary{min-height:36px}
+  .linkbtn{min-height:40px}
+}
 @media(max-width:380px){
-  .brand-text small{letter-spacing:.04em}
+  .brand-text small{display:none}
+  .brand .mark{width:34px;height:34px}
+  .brand-text strong{font-size:12.5px;line-height:1.4;white-space:normal}
+  .hero-kicker{font-size:9px;letter-spacing:.1em;padding:5px 10px;white-space:nowrap}
   .langbtn button{min-width:32px;padding:6px 8px}
   .hero-copy{padding:24px 16px}
   .stat span{font-size:10.5px}
@@ -538,7 +555,7 @@ const I18N = {
 };
 const CATS_EN = {"مستندات رسمی":"Official documentation","پرووایدرهای معرفی‌شده":"Community-listed providers"};
 const CATS_FA = {"مستندات رسمی":"مستندات رسمی","پرووایدرهای معرفی‌شده":"ارائه‌دهنده‌های معرفی‌شده"};
-let lang="fa", cat="*", q="", apiOnly=false, sortBy="default";
+let lang="fa", cat="*", q="", apiOnly=false, sortBy="default", lastUrlState=null, navMode="replace";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
@@ -681,10 +698,11 @@ function resetAll(){
   sortBy="default"; $("#sort").value="default";
   renderChips(); renderApiOnly(); render();
 }
-$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.v;renderChips();render();const el=[...$("#chips").children].find(c=>c.dataset.v===cat);if(el)el.focus({preventScroll:true});});
-$("#apiOnly").addEventListener("click",()=>{apiOnly=!apiOnly;renderApiOnly();render();});
-$("#sort").addEventListener("change",e=>{sortBy=e.target.value;render();});
-$("#q").addEventListener("input",e=>{q=e.target.value;$("#clr").hidden=!q.trim();render();});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.dataset.v===cat)return;cat=b.dataset.v;navMode="push";renderChips();render();const el=[...$("#chips").children].find(c=>c.dataset.v===cat);if(el)el.focus({preventScroll:true});});
+$("#apiOnly").addEventListener("click",()=>{apiOnly=!apiOnly;navMode="push";renderApiOnly();render();});
+$("#sort").addEventListener("change",e=>{sortBy=e.target.value;navMode="push";render();});
+let qTimer;
+$("#q").addEventListener("input",e=>{q=e.target.value;$("#clr").hidden=!q.trim();clearTimeout(qTimer);qTimer=setTimeout(()=>{navMode="push";render();},400);navMode="skip";render();});
 $("#q").addEventListener("keydown",e=>{if(e.key==="Escape"&&q){e.preventDefault();q="";$("#q").value="";$("#clr").hidden=true;render();}});
 $("#clr").addEventListener("click",()=>{q="";$("#q").value="";$("#clr").hidden=true;render();$("#q").focus();});
 document.addEventListener("click",e=>{
@@ -698,36 +716,52 @@ document.addEventListener("click",e=>{
       if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(b.dataset.copy);ok=true}
       else legacy();
     }catch(err){legacy()}
-    const to=$("#toast");to.textContent=ok?I18N[lang].copied:I18N[lang].copyFailed;to.classList.add("on");
+    const to=$("#toast");to.textContent=ok?I18N[lang].copied:I18N[lang].copyFailed;to.classList.toggle("err",!ok);to.classList.add("on");
     clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>to.classList.remove("on"),1600);
-  syncUrl();
+    const lbl=b.querySelector("span");
+    if(lbl){b.classList.remove("ok","err");b.classList.add(ok?"ok":"err");lbl.textContent=ok?I18N[lang].copied:I18N[lang].copyFailed;
+      clearTimeout(b.__t);b.__t=setTimeout(()=>{b.classList.remove("ok","err");lbl.textContent=I18N[lang].copy;},1600);}
   })();
 });
-$("#fa").addEventListener("click",()=>{if(lang!=="fa"){lang="fa";applyLang();}});
-$("#en").addEventListener("click",()=>{if(lang!=="en"){lang="en";applyLang();}});
+$("#fa").addEventListener("click",()=>{if(lang!=="fa"){lang="fa";navMode="push";applyLang();}});
+$("#en").addEventListener("click",()=>{if(lang!=="en"){lang="en";navMode="push";applyLang();}});
 $("#up").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 addEventListener("scroll",()=>$("#up").classList.toggle("on",scrollY>520),{passive:true});
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;e.preventDefault();$("#q").focus();}
 });
 // Shareable state: ?q=…&cat=…&api=1&sort=…&lang=en
-try{
-  const p=new URLSearchParams(location.search);
-  if(p.get("lang")==="en"||p.get("lang")==="fa") lang=p.get("lang");
-  const pq=p.get("q")||""; if(pq){q=pq;$("#q").value=pq;$("#clr").hidden=false}
-  const pc=p.get("cat"); if(pc&&(pc==="*"||cats.includes(pc))) cat=pc;
-  if(p.get("api")==="1") apiOnly=true;
-  const ps=p.get("sort"); if(["default","name","api"].includes(ps)){sortBy=ps;$("#sort").value=ps}
-}catch(e){}
+readUrlState();
 applyLang();
-function syncUrl(){
+function urlState(){
   const p=new URLSearchParams();
   if(q.trim())p.set("q",q); if(cat!=="*")p.set("cat",cat); if(apiOnly)p.set("api","1");
   if(sortBy!=="default")p.set("sort",sortBy); if(lang!=="fa")p.set("lang",lang);
-  const s=p.toString();
-  if(!history.replaceState)return;
-  try{history.replaceState(null,"",s?"?"+s:location.pathname+location.hash)}catch(e){}
+  return p.toString();
 }
+function syncUrl(){
+  const s=urlState(), mode=navMode; navMode="replace";
+  if(mode==="skip")return;
+  if(s===lastUrlState)return;
+  lastUrlState=s;
+  const fn=mode==="push"&&history.pushState?history.pushState:history.replaceState;
+  if(!fn)return;
+  try{fn.call(history,null,"",s?"?"+s:location.pathname+location.hash)}catch(e){}
+}
+function readUrlState(){
+  try{
+    const p=new URLSearchParams(location.search);
+    if(p.get("lang")==="en"||p.get("lang")==="fa") lang=p.get("lang");
+    q=p.get("q")||""; $("#q").value=q; $("#clr").hidden=!q.trim();
+    const pc=p.get("cat"); cat=pc&&(pc==="*"||cats.includes(pc))?pc:"*";
+    apiOnly=p.get("api")==="1";
+    const ps=p.get("sort"); sortBy=["default","name","api"].includes(ps)?ps:"default"; $("#sort").value=sortBy;
+    lastUrlState=null;
+  }catch(e){}
+}
+addEventListener("popstate",()=>{clearTimeout(qTimer);readUrlState();applyLang();
+  // The browser can restore the old form value after popstate; put ours back.
+  setTimeout(()=>{$("#q").value=q;$("#clr").hidden=!q.trim();},0);});
 </script>
 </body>
 </html>
