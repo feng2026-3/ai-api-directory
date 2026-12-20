@@ -65,7 +65,7 @@ header.top{position:sticky;top:0;z-index:40;background:rgba(16,17,19,.9);backdro
 .brand-text small{direction:ltr;text-align:start;font:700 9px/1.5 system-ui,sans-serif;letter-spacing:.12em;color:#89948e;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[dir="rtl"] .brand-text small{text-align:end}
 .langbtn{display:flex;gap:4px;flex:none;background:#1a1c1f;border:1px solid #2c2f34;border-radius:11px;padding:3px}
-.langbtn button{min-width:36px;text-align:center;padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
+.langbtn button{min-width:38px;min-height:32px;text-align:center;padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--muted);transition:background .15s,color .15s}
 .langbtn button:hover{color:#fff}
 .langbtn button.on{background:var(--green);color:var(--green-ink)}
 
@@ -114,7 +114,7 @@ html[dir="rtl"] .brand-text small{text-align:end}
 .art-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#9dffbf;box-shadow:0 0 16px #4ade80}
 .dot-one{top:14%;left:38%}.dot-two{bottom:14%;left:24%}
 .art-pill{position:absolute;font:600 10px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em;direction:ltr;background:rgba(4,18,10,.76);border:1px solid rgba(134,239,172,.34);color:#c8f8d8;border-radius:999px;padding:7px 11px;backdrop-filter:blur(8px);white-space:nowrap;box-shadow:0 12px 26px rgba(0,0,0,.4);animation:float 8s ease-in-out infinite}
-.pill-api{inset-inline-start:-2%;bottom:13%;--rot:0deg;animation-delay:-2s}
+.pill-api{inset-inline-start:5%;bottom:13%;--rot:0deg;animation-delay:-2s}
 .pill-lang{inset-inline-end:0;top:4%;--rot:0deg;animation-delay:-4s}
 @keyframes float{0%,100%{transform:rotate(var(--rot,0deg)) translateY(0)}50%{transform:rotate(var(--rot,0deg)) translateY(-8px)}}
 
@@ -172,8 +172,8 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .bar-row .val{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
 .bar-track{grid-column:1/-1;height:7px;border-radius:999px;background:#22252a;overflow:hidden}
 .bar-fill{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green2),var(--green));transition:width .4s ease}
-.bar-row:nth-child(2) .lbl i{background:var(--amber)}
-.bar-row:nth-child(2) .bar-fill{background:linear-gradient(90deg,#a87520,var(--amber))}
+.bar-row.alt .lbl i{background:var(--amber)}
+.bar-row.alt .bar-fill{background:linear-gradient(90deg,#a87520,var(--amber))}
 .donut-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .donut{--p:73;width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),#2a2d33 0);position:relative}
 .donut::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#17181c}
@@ -194,6 +194,7 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .chip:hover{border-color:var(--line2);color:var(--txt)}
 .chip .n{font-size:11px;font-weight:700;background:rgba(255,255,255,.06);border-radius:999px;padding:1px 7px;color:var(--dim)}
 .chip.on{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.chip:focus-visible{outline-offset:2px}
 .chip.on .n{background:rgba(0,0,0,.16);color:var(--green-ink)}
 .chip.toggle{flex:none}
 .chip.toggle svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;display:none}
@@ -206,7 +207,10 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 /* Grid and cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;padding-bottom:44px}
 .card{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--radius);border:1px solid #2b2d32;background:linear-gradient(180deg,#18191d,#141518);box-shadow:0 10px 25px rgba(0,0,0,.14);transition:border-color .2s,transform .2s,box-shadow .2s}
-.card:hover{border-color:#1e8a4d;transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+@media(hover:hover) and (pointer:fine){
+  .card:hover{border-color:#1e8a4d;transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+}
+.card:hover{border-color:#1e8a4d}
 .card:focus-within{border-color:#1e8a4d}
 .chead{display:flex;gap:11px;align-items:center;min-width:0}
 .logo{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:800;font-size:17px;line-height:1;border:1px solid hsl(var(--h,150) 38% 28%);background:hsl(var(--h,150) 40% 13%);color:hsl(var(--h,150) 72% 66%)}
@@ -259,9 +263,13 @@ footer p{margin:0}
 .toast.on{opacity:1;transform:none}
 .up{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line2);display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s;z-index:50}
 .up.on{opacity:1;pointer-events:auto}
+.up:not(.on){visibility:hidden}
 .up:hover{border-color:#1e8a4d}
 .up svg{width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 
+@media(max-width:1180px){
+  .hero-art{display:none}
+}
 @media(max-width:980px){
   .hero{min-height:0}
   .hero-inner{grid-template-columns:1fr}
@@ -344,7 +352,7 @@ footer p{margin:0}
           <span class="hero-tag"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span data-i18n="tag2">کپی نشانی API</span></span>
           <span class="hero-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span data-i18n="tag3">رابط فارسی و انگلیسی</span></span>
         </div>
-        <p class="hero-updated"><span data-i18n="updatedLabel">آخرین به‌روزرسانی:</span> <b data-i18n="updatedVal">۱۴۰۵/۰۹/۲۷</b></p>
+        <p class="hero-updated"><span data-i18n="updatedLabel">آخرین به‌روزرسانی:</span> <b data-i18n="updatedVal">۱۴۰۵/۰۹/۲۹</b></p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="art-stage">
@@ -413,7 +421,7 @@ footer p{margin:0}
 <footer>
   <div class="wrap">
     <p data-i18n="foot">این صفحه صرفاً یک فهرست اطلاعاتی است و هیچ وابستگی یا تأییدی نسبت به سرویس‌های نام‌برده ندارد. مسئولیت استفاده بر عهده کاربر است.</p>
-    <p class="foot-meta"><b>Matrix Team · AI API Directory</b> · <span data-i18n="updatedLabel">آخرین به‌روزرسانی:</span> <span data-i18n="updatedVal">۱۴۰۵/۰۹/۲۷</span></p>
+    <p class="foot-meta"><b>Matrix Team · AI API Directory</b> · <span data-i18n="updatedLabel">آخرین به‌روزرسانی:</span> <span data-i18n="updatedVal">۱۴۰۵/۰۹/۲۹</span></p>
   </div>
 </footer>
 
@@ -436,7 +444,7 @@ const I18N = {
     about:"نکات ایمنی",
     st1:"سرویس", st2:"مستندات رسمی", st3:"ارائه‌دهنده معرفی‌شده", st4:"نشانی API",
     tag1:"جست‌وجوی سریع", tag2:"کپی نشانی API", tag3:"رابط فارسی و انگلیسی",
-    updatedLabel:"آخرین به‌روزرسانی:", updatedVal:"۱۴۰۵/۰۹/۲۷",
+    updatedLabel:"آخرین به‌روزرسانی:", updatedVal:"۱۴۰۵/۰۹/۲۹",
     warnTitle:"پیش از استفاده بخوانید",
     warn:"شرایط ارائه‌دهندگان معرفی‌شده و نشانی‌های API آن‌ها به‌طور مستقل تست نشده‌اند؛ ممکن است تغییر کرده، منقضی شده یا نیازمند پرداخت باشند. موارد دارای برچسب «مستندات رسمی» از صفحات رسمی گردآوری شده‌اند، نه با ساخت حساب یا تست API. اطلاعات حساس یا کلید شخصی را بدون بررسی ارسال نکنید.",
     eyebrow:"کاوش در دایرکتوری",
@@ -452,7 +460,7 @@ const I18N = {
     kpiTotal:"سرویس فهرست‌شده", kpiApi:"با نشانی API", kpiHttp:"پیوند HTTP", kpiOfficial:"مستندات رسمی",
     catTitle:"دسته‌بندی‌ها", apiTitle:"وضعیت نشانی API", apiYes:"دارد", apiYesLong:"نشانی API ثبت‌شده", apiNo:"بدون نشانی API",
     donutAria:(a,t,p)=>`${a} از ${t} سرویس نشانی API دارند (${p} درصد)`,
-    resultOne:"سرویس پیدا شد",
+    resultOne:"سرویس پیدا شد", gridAria:"فهرست ارائه‌دهندگان", newTab:"در زبانه جدید باز می‌شود",
     res:n=>`نمایش ${n} سرویس`,
     resFiltered:(n,t)=>`نمایش ${n} از ${t} سرویس`,
     emptyTitle:"نتیجه‌ای پیدا نشد",
@@ -479,7 +487,7 @@ const I18N = {
     about:"Safety notes",
     st1:"services", st2:"official docs", st3:"listed providers", st4:"API addresses",
     tag1:"Fast search", tag2:"Copy API address", tag3:"Persian & English UI",
-    updatedLabel:"Last updated:", updatedVal:"Dec 18, 2026",
+    updatedLabel:"Last updated:", updatedVal:"Dec 20, 2026",
     warnTitle:"Read before you start",
     warn:"Stated offers and API addresses for community-listed providers have not been tested independently and may have changed, expired or require payment. Entries labelled Official documentation come from provider docs, not from account creation or live API tests. Do not send sensitive data or personal keys without checking first.",
     eyebrow:"EXPLORE THE DIRECTORY",
@@ -495,7 +503,7 @@ const I18N = {
     kpiTotal:"services listed", kpiApi:"with API address", kpiHttp:"HTTP links", kpiOfficial:"official docs",
     catTitle:"Categories", apiTitle:"API address status", apiYes:"yes", apiYesLong:"API address listed", apiNo:"No API address",
     donutAria:(a,t,p)=>`${a} of ${t} services have an API address (${p} percent)`,
-    resultOne:"service found",
+    resultOne:"service found", gridAria:"Provider list", newTab:"opens in a new tab",
     res:n=>`Showing ${n} services`,
     resFiltered:(n,t)=>`Showing ${n} of ${t} services`,
     emptyTitle:"No results found",
@@ -538,7 +546,12 @@ const SEARCH=new Map(DATA.map(d=>{
 const cats=[...new Set(DATA.map(d=>d.cat))].sort((a,b)=>DATA.filter(x=>x.cat===b).length-DATA.filter(x=>x.cat===a).length);
 
 function catLabel(c){return lang==="fa"?(CATS_FA[c]||c):(CATS_EN[c]||c)}
-function monogram(name){const m=String(name||"").trim().match(/[A-Za-z0-9\u0600-\u06FF]/);return (m?m[0]:"?").toUpperCase()}
+function monogram(name){
+  const words=String(name||"").trim().split(/\s+/).filter(w=>/[A-Za-z0-9\u0600-\u06FF]/.test(w));
+  if(!words.length)return "?";
+  if(words.length===1)return words[0].slice(0,2).toUpperCase();
+  return (words[0][0]+words[1][0]).toUpperCase();
+}
 function hueFor(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return 138+(h%42)}
 function renderStats(){
   $("#s-total").textContent=fmt(DATA.length);
@@ -559,10 +572,9 @@ function renderApiOnly(){
   b.setAttribute("aria-pressed",String(apiOnly));
   b.innerHTML=`${ICON_CHECK}<span>${esc(t.apiOnly)}</span><span class="n">${fmt(n)}</span>`;
 }
-function match(d){
+function match(d,nq){
   if(cat!=="*"&&d.cat!==cat)return false;
   if(apiOnly&&!d.base)return false;
-  const nq=normalize(q);
   if(!nq)return true;
   const idx=SEARCH.get(d);
   return nq.split(" ").every(w=>idx.t.includes(w)||idx.c.includes(w));
@@ -572,10 +584,10 @@ function card(d){
   const L=k=>(e&&e[k])||d[k]||"";
   const h=host(d.url), sh=L("short"), http=String(d.url).startsWith("http://");
   const hue=hueFor(d.name);
-  return `<article class="card">
+  return `<article class="card" aria-labelledby="t-${esc(d.id)}">
     <div class="chead">
       <div class="logo" style="--h:${hue}" aria-hidden="true">${esc(monogram(d.name))}</div>
-      <div class="ctitle"><h3>${esc(d.name)}</h3><p><span dir="ltr">${esc(h)}</span>${sh?`<span class="sep" aria-hidden="true">·</span>${esc(sh)}`:""}</p></div>
+      <div class="ctitle"><h3 id="t-${esc(d.id)}">${esc(d.name)}</h3><p><span dir="ltr">${esc(h)}</span>${sh?`<span class="sep" aria-hidden="true">·</span>${esc(sh)}`:""}</p></div>
     </div>
     <div class="badges">
       <span class="badge b-cat">${esc(catLabel(d.cat))}</span>
@@ -605,8 +617,8 @@ function renderOverview(){
   $("#k-total").textContent=fmt(total); $("#k-api").textContent=fmt(api);
   $("#k-http").textContent=fmt(http); $("#k-official").textContent=fmt(off);
   $("#cat-bars").innerHTML=cats
-    .map(c=>{const n=DATA.filter(d=>d.cat===c).length; const pct=total?Math.round(n/total*100):0;
-      return `<div class="bar-row"><span class="lbl"><i aria-hidden="true"></i><span>${esc(catLabel(c))}</span></span><span class="val">${fmt(n)} · ${pct}%</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:${pct}%"></span></span></div>`}).join("");
+    .map((c,i)=>{const n=DATA.filter(d=>d.cat===c).length; const pct=total?Math.round(n/total*100):0;
+      return `<div class="bar-row${i%2?" alt":""}"><span class="lbl"><i aria-hidden="true"></i><span>${esc(catLabel(c))}</span></span><span class="val">${fmt(n)} · ${pct}%</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:${pct}%"></span></span></div>`}).join("");
   const p=total?Math.round(api/total*100):0;
   $("#donut").style.setProperty("--p",p);
   $("#donut").setAttribute("aria-label",t.donutAria(fmt(api),fmt(total),fmt(p)));
@@ -614,10 +626,14 @@ function renderOverview(){
   $("#lg-api").textContent=fmt(api); $("#lg-noapi").textContent=fmt(total-api);
 }
 function render(){
-  const t=I18N[lang], list=sortList(DATA.filter(match)), total=DATA.length;
-  $("#count").textContent=list.length===total?t.res(fmt(list.length)):t.resFiltered(fmt(list.length),fmt(total));
+  const t=I18N[lang], nq=normalize(q), list=sortList(DATA.filter(d=>match(d,nq))), total=DATA.length;
+  const cnt=list.length===1?t.resultOne:(list.length===total?t.res(fmt(list.length)):t.resFiltered(fmt(list.length),fmt(total)));
+  $("#count").textContent=list.length===1?fmt(list.length)+" "+t.resultOne:cnt;
+  $("#grid").setAttribute("aria-label",t.gridAria);
+  $("#grid").setAttribute("aria-busy","false");
   $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3><p>${esc(t.empty)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
   $("#reset").hidden=!(q.trim()||cat!=="*"||apiOnly);
+  syncUrl();
 }
 function applyLang(){
   const t=I18N[lang];
@@ -641,13 +657,14 @@ function applyLang(){
 }
 function resetAll(){
   q=""; $("#q").value=""; $("#clr").hidden=true; cat="*"; apiOnly=false;
+  sortBy="default"; $("#sort").value="default";
   renderChips(); renderApiOnly(); render();
 }
-$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.v;renderChips();render();});
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cat=b.dataset.v;renderChips();render();const el=[...$("#chips").children].find(c=>c.dataset.v===cat);if(el)el.focus({preventScroll:true});});
 $("#apiOnly").addEventListener("click",()=>{apiOnly=!apiOnly;renderApiOnly();render();});
 $("#sort").addEventListener("change",e=>{sortBy=e.target.value;render();});
 $("#q").addEventListener("input",e=>{q=e.target.value;$("#clr").hidden=!q.trim();render();});
-$("#q").addEventListener("keydown",e=>{if(e.key==="Escape"&&q){e.preventDefault();resetAll();}});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Escape"&&q){e.preventDefault();q="";$("#q").value="";$("#clr").hidden=true;render();}});
 $("#clr").addEventListener("click",()=>{q="";$("#q").value="";$("#clr").hidden=true;render();$("#q").focus();});
 document.addEventListener("click",e=>{
   const r=e.target.closest("[data-reset]");
@@ -655,12 +672,14 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("[data-copy]"); if(!b)return;
   (async()=>{
     let ok=false;
+    const legacy=()=>{const ta=document.createElement("textarea");ta.value=b.dataset.copy;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(err){ok=false}ta.remove()};
     try{
-      if(navigator.clipboard){await navigator.clipboard.writeText(b.dataset.copy);ok=true}
-      else{const ta=document.createElement("textarea");ta.value=b.dataset.copy;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");ta.remove()}
-    }catch(err){ok=false}
+      if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(b.dataset.copy);ok=true}
+      else legacy();
+    }catch(err){legacy()}
     const to=$("#toast");to.textContent=ok?I18N[lang].copied:I18N[lang].copyFailed;to.classList.add("on");
     clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>to.classList.remove("on"),1600);
+  syncUrl();
   })();
 });
 $("#fa").addEventListener("click",()=>{if(lang!=="fa"){lang="fa";applyLang();}});
@@ -670,7 +689,24 @@ addEventListener("scroll",()=>$("#up").classList.toggle("on",scrollY>520),{passi
 document.addEventListener("keydown",e=>{
   if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const tg=e.target;if(tg&&/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))return;e.preventDefault();$("#q").focus();}
 });
+// Shareable state: ?q=…&cat=…&api=1&sort=…&lang=en
+try{
+  const p=new URLSearchParams(location.search);
+  if(p.get("lang")==="en"||p.get("lang")==="fa") lang=p.get("lang");
+  const pq=p.get("q")||""; if(pq){q=pq;$("#q").value=pq;$("#clr").hidden=false}
+  const pc=p.get("cat"); if(pc&&(pc==="*"||cats.includes(pc))) cat=pc;
+  if(p.get("api")==="1") apiOnly=true;
+  const ps=p.get("sort"); if(["default","name","api"].includes(ps)){sortBy=ps;$("#sort").value=ps}
+}catch(e){}
 applyLang();
+function syncUrl(){
+  const p=new URLSearchParams();
+  if(q.trim())p.set("q",q); if(cat!=="*")p.set("cat",cat); if(apiOnly)p.set("api","1");
+  if(sortBy!=="default")p.set("sort",sortBy); if(lang!=="fa")p.set("lang",lang);
+  const s=p.toString();
+  if(!history.replaceState)return;
+  try{history.replaceState(null,"",s?"?"+s:location.pathname+location.hash)}catch(e){}
+}
 </script>
 </body>
 </html>

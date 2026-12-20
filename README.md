@@ -12,7 +12,8 @@
 - فیلتر دسته‌بندی و فیلتر «فقط دارای نشانی API»
 - مرتب‌سازی نتایج: پیش‌فرض، نام (الفبا) یا اولویت به موارد دارای نشانی API
 - بخش «سرویس‌ها در یک نگاه»: شاخص‌ها، نمودار میله‌ای دسته‌بندی‌ها و حلقه درصد سرویس‌های دارای نشانی API
-- میان‌برهای کلیدی: `/` برای رفتن به جست‌وجو و `Esc` برای پاک کردن فیلترها
+- میان‌برهای کلیدی: `/` برای رفتن به جست‌وجو و `Esc` برای پاک کردن عبارت جست‌وجو
+- نشانی اشتراک‌پذیر: جست‌وجو، دسته، فیلتر API، ترتیب و زبان در URL ذخیره می‌شوند (`?q=&cat=&api=1&sort=&lang=en`)
 - لینک «رفتن به محتوای اصلی»، فوکوس نمایان، `aria-pressed`/`aria-live` و احترام به `prefers-reduced-motion`
 - معرفی با آمار زنده از داده‌های دایرکتوری (تعداد سرویس‌ها، مستندات رسمی، ارائه‌دهنده‌های معرفی‌شده و نشانی‌های API)
 - نمایش و کپی آدرس سایت و آدرس API در صورت موجود بودن
@@ -43,7 +44,7 @@ python3 -m unittest discover -s tests -v
 
 ## English
 
-A bilingual, responsive directory of AI API providers with search, category and API-address filters, API addresses when available, and a graphite dark theme with emerald accents that matches the other Matrix Team directories. The hero summary shows live stats from the directory data, a sort control orders the results, and a "Providers at a glance" section shows category bars, key numbers and the share of services with an API address. Keyboard users get a skip link, visible focus and `/` (focus search) and `Esc` (clear filters) shortcuts. The interface is available in Persian (RTL, default) and English (LTR); all provider descriptions, offers and safety notes are available in both languages.
+A bilingual, responsive directory of AI API providers with search, category and API-address filters, API addresses when available, and a graphite dark theme with emerald accents that matches the other Matrix Team directories. The hero summary shows live stats from the directory data, a sort control orders the results, and a "Providers at a glance" section shows category bars, key numbers and the share of services with an API address. Keyboard users get a skip link, visible focus and `/` (focus search) and `Esc` (clear the search) shortcuts. The current search, filter, sort and language are kept in the URL, so a link restores the same view. The interface is available in Persian (RTL, default) and English (LTR); all provider descriptions, offers and safety notes are available in both languages.
 
 **[Live site](https://matrixteam.cv/ai-api-directory/)**
 
