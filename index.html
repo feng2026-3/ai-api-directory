@@ -288,7 +288,7 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
   .tags-more>summary{transition:border-color .18s,color .18s}
   .tags-more[open]>summary .tm-n{display:inline-block;animation:tagsIn .2s ease}
 }
-.ir-legend{display:flex;align-items:flex-start;gap:6px;margin:6px 2px 0;font-size:11.5px;line-height:1.7;color:#8f9892}
+.ir-legend{display:flex;align-items:flex-start;gap:6px;margin:-2px 2px 0;font-size:11.5px;line-height:1.7;color:#8f9892}
 .ir-legend svg{width:13px;height:13px;flex:none;margin-top:4px;stroke:#8f9892;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .badge.ir .ir-q{font-size:9px;font-weight:700;opacity:.85;margin-inline-end:3px;border:1px solid currentColor;border-radius:50%;width:12px;height:12px;display:inline-grid;place-items:center;line-height:1}
 .ir-open{color:#8fd9ae;border-color:rgba(39,214,107,.3);background:rgba(39,214,107,.07)}
@@ -296,6 +296,7 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 .ir-check{color:#a9b8c4;border-color:#2f3a33;background:#161a18}
 .tag{font-size:10.5px;font-weight:600;color:#a9c9b6;background:#1b1e1c;border:1px solid #2d3630;border-radius:999px;padding:2px 9px;line-height:1.8;transition:border-color .15s,color .15s}
 .tag:hover{border-color:#1e8a4d;color:#7ef0a8}
+.tag.on{border-color:var(--green);background:rgba(39,214,107,.16);color:#c8ffdb}
 .box{border-radius:12px;border:1px solid var(--line);background:var(--panel2);padding:10px 12px;font-size:12.5px;line-height:1.85;color:var(--muted);overflow-wrap:anywhere}
 .kv-label{display:block;font-size:10.5px;font-weight:700;color:#8fd9ae;margin-bottom:2px;letter-spacing:.01em}
 .box-risk{border-color:rgba(240,178,63,.2);background:rgba(240,178,63,.045)}
@@ -345,6 +346,12 @@ pre.sample{margin:0 0 10px;direction:ltr;text-align:left;font:11.5px/1.75 ui-mon
 @media(max-width:480px){.detail-card dl{grid-template-columns:1fr;gap:2px}.detail-card dt{margin-top:6px}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes popOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(6px) scale(.985)}}
+.modal.leaving{animation:fadeOut .16s ease forwards;pointer-events:none}
+.modal.leaving .modal-card{animation:popOut .16s ease forwards}
+.modal.entering .modal-card{animation:popIn .3s cubic-bezier(.2,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){.modal,.modal .modal-card,.modal.leaving,.modal.leaving .modal-card,.modal.entering .modal-card{animation:none!important}}
 mark{background:rgba(39,214,107,.22);color:inherit;border-radius:4px;padding:0 2px;box-shadow:inset 0 -1px 0 rgba(39,214,107,.45)}
 .empty p{margin:0 0 6px;font-size:13px;max-width:420px}
 
@@ -514,13 +521,13 @@ footer p{margin:0}
         <option value="check" data-i18n="irCheck">نامعلوم</option>
         <option value="vpn" data-i18n="irVpn">VPN لازم است</option>
       </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
-      <p class="ir-legend" id="ir-legend"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-i18n="irHint">این وضعیت فقط بر اساس دامنه و CDN حدس زده شده است، نه تست زنده. اگر فیلتر باشد، VPN لازم است.</span></p>
       <label class="sort"><span class="sort-lbl" data-i18n="sortLabel">ترتیب</span><select id="sort">
         <option value="default" data-i18n="sortDefault">پیش‌فرض</option>
         <option value="name" data-i18n="sortName">نام (الفبا)</option>
         <option value="api" data-i18n="sortApi">دارای نشانی API</option>
       </select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
     </div>
+    <p class="ir-legend" id="ir-legend"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span data-i18n="irHint">این وضعیت فقط بر اساس دامنه و CDN حدس زده شده است، نه تست زنده. اگر فیلتر باشد، VPN لازم است.</span></p>
   </div>
 
   <div class="results-bar">
@@ -869,7 +876,7 @@ function detailHtml(d){
       ${row(t.dCat,esc(catLabel(d.cat)))}
       ${row(t.dSrc,esc(d.cat==="مستندات رسمی"?t.srcOfficial:t.srcListed))}
       ${row(t.dIr,d.ir?`<span class="badge ir ir-${esc(d.ir)}" title="${esc(L("irNote"))}"><span class="ir-q" aria-hidden="true">?</span>${esc(IR[d.ir][lang==="fa"?0:1])}</span> <small>${esc(L("irNote"))}</small>`:"")}
-      ${row(t.dTags,d.tags&&d.tags.length?d.tags.map(tg=>`<button type="button" class="tag" data-tag="${esc(tg)}">${esc(tagLabel(tg))}</button>`).join(" "):"")}
+      ${row(t.dTags,d.tags&&d.tags.length?d.tags.map(tg=>`<button type="button" class="tag${tagFilter===tg?" on":""}" aria-pressed="${tagFilter===tg}" data-tag="${esc(tg)}">${esc(tagLabel(tg))}</button>`).join(" "):"")}
     </dl>
     ${sample?`<div class="sample-head"><span class="kv-label">${esc(t.sampleTitle)}</span><button type="button" class="copybtn" data-copy="${esc(sample)}" aria-label="${esc(t.copy)} ${esc(t.sampleTitle)}">${ICON_COPY}<span>${esc(t.copy)}</span></button></div><pre class="sample" dir="ltr" lang="en">${esc(sample)}</pre>`:d.base?"":`<p class="sample-note">${esc(t.sampleNoApi)}</p>`}
     ${sample?`<p class="sample-note">${esc(t.sampleNote)}</p>`:""}
@@ -880,16 +887,29 @@ function openDetail(id){
   const d=DATA.find(x=>x.id===id); if(!d)return;
   detailFocus=document.activeElement; detailId=id;
   $("#detail-body").innerHTML=detailHtml(d);
-  $("#detail").hidden=false;
+  const box=$("#detail");
+  box.classList.remove("leaving"); box.classList.add("entering");
+  box.hidden=false;
+  clearTimeout(box.__leave);
+  box.__leave=setTimeout(()=>box.classList.remove("entering"),320);
   document.body.style.overflow="hidden";
   const c=$("#detail-body").querySelector("[data-close]"); if(c)c.focus();
 }
 function closeDetail(){
-  if($("#detail").hidden)return;
-  $("#detail").hidden=true;
-  $("#detail-body").innerHTML="";
-  detailId="";
+  const box=$("#detail");
+  if(box.hidden)return;
   document.body.style.overflow="";
+  detailId="";
+  // Play a short exit, then remove the panel. With reduced motion it closes at once.
+  clearTimeout(box.__leave);
+  box.classList.remove("entering");
+  if(reduceMotion()){box.hidden=true;box.classList.remove("leaving");$("#detail-body").innerHTML="";}
+  else{
+    // aria-hidden at once so a reader does not enter the closing panel.
+    const body=$("#detail-body"); body.setAttribute("aria-hidden","true");
+    box.classList.add("leaving");
+    box.__leave=setTimeout(()=>{box.hidden=true;box.classList.remove("leaving");body.innerHTML="";body.removeAttribute("aria-hidden");},170);
+  }
   if(detailFocus&&detailFocus.isConnected)detailFocus.focus({preventScroll:true});
   detailFocus=null;
 }
@@ -973,7 +993,8 @@ $("#apiOnly").addEventListener("click",()=>{apiOnly=!apiOnly;navMode="push";rend
 $("#sort").addEventListener("change",e=>{sortBy=e.target.value;navMode="push";render();});
 $("#irSel").addEventListener("change",e=>{irFilter=e.target.value;navMode="push";render();});
 let qTimer;
-$("#q").addEventListener("input",e=>{q=e.target.value;$("#clr").hidden=!q.trim();clearTimeout(qTimer);qTimer=setTimeout(()=>{navMode="push";render();},400);navMode="skip";render();});
+// Typing re-renders at once with the URL left alone; after a short pause the URL catches up with one history entry.
+$("#q").addEventListener("input",e=>{q=e.target.value;$("#clr").hidden=!q.trim();clearTimeout(qTimer);navMode="skip";render();qTimer=setTimeout(()=>{navMode="push";render();},400);});
 $("#q").addEventListener("keydown",e=>{if(e.key==="Escape"&&q){e.preventDefault();clearTimeout(qTimer);q="";$("#q").value="";$("#clr").hidden=true;render();}});
 $("#clr").addEventListener("click",()=>{clearTimeout(qTimer);q="";$("#q").value="";$("#clr").hidden=true;render();$("#q").focus();});
 // Keep a card's extra tags open across re-renders and language switches.
