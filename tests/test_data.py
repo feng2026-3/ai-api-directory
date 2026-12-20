@@ -21,6 +21,18 @@ class DirectoryTests(unittest.TestCase):
         self.assertRegex(HTML, r'navMode=had\?"push":"replace";')
         self.assertIn('id="reset"', HTML)
 
+    def test_start_shortlist_ids_exist(self):
+        shortlist = re.search(r'const START=\[(.*?)\];', HTML)
+        self.assertIsNotNone(shortlist)
+        ids = set(re.findall(r'"([^"]+)"', shortlist.group(1)))
+        self.assertGreaterEqual(len(ids), 3)
+        self.assertTrue(ids <= {item['id'] for item in self.data})
+
+    def test_compare_picks_are_capped_and_escaped(self):
+        self.assertRegex(HTML, r'const CMP_MAX=\d+;')
+        self.assertIn('else if(cmpIds.length<CMP_MAX)cmpIds.push(id);', HTML)
+        self.assertIn('data-cmpadd="${esc(d.id)}"', HTML)
+
     def test_hero_shows_the_filtered_count(self):
         self.assertIn('id="s-show"', HTML)
         self.assertRegex(HTML, r'heroN\.textContent=fmt\(list\.length\);')
