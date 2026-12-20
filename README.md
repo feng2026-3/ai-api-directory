@@ -11,19 +11,23 @@
 ### جست‌وجو و فیلتر
 - جست‌وجوی زنده در نام، دامنه، نشانی سایت و API، مستندات، توضیحات، شرایط، نکات ایمنی و دسته‌بندی — در هر دو زبان.
 - نرمال‌سازی فارسی: «ي/ى → ی»، «ك → ک»، «أ/إ/آ → ا»، «ة → ه»، حذف اعراب و کسک‌ها (ZWNJ/ZWJ)، و تبدیل ارقام فارسی و عربی به لاتین. فاصله‌ها بی‌اثرند.
-- فیلتر دسته‌بندی با شمارنده، فیلتر «فقط دارای نشانی API» و مرتب‌سازی (پیش‌فرض، نام، اولویت به موارد دارای API).
+- فیلتر دسته‌بندی با شمارنده، فیلتر «فقط دارای نشانی API»، فیلتر «دسترسی از ایران» (بدون VPN شناخته‌شده / نامعلوم / VPN لازم) و مرتب‌سازی (پیش‌فرض، نام، اولویت به موارد دارای API).
+- دکمه‌ی «پاک کردن همه فیلترها» همه‌ی فیلترها، تگ، ترتیب و عبارت جست‌وجو را یک‌جا پاک می‌کند.
 - هایلایت عبارت جست‌وجو در نام و توضیح هر کارت (با نرمال‌سازی فارسی هم جور می‌شود؛ متن داده همیشه escape می‌شود).
 - شمارنده نتیجه با `aria-live` و حالت خالی گویا: عبارت جست‌وجو، یک نکته و دکمه‌ی پاک‌سازی.
 
 ### مرور داده‌ها
 - کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، خط «مناسب برای» (کاربر مناسب هر سرویس)، ردیف تگ‌های کلیک‌پذیر، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات و دکمه‌های بازدید و کپی.
 - تگ‌ها از داده‌ها ساخته می‌شوند (چند مدل، پلن رایگان، اعتبار هدیه، کدنویسی، واسط، تأییدنشده و…) و هر کدام برچسب دوزبانه دارند. کلیک روی تگ فهرست را فیلتر می‌کند، تگ فعال به URL اضافه می‌شود (`?tag=…`) و با چیپ بالای فهرست یا کلیک دوباره پاک می‌شود.
+- نوار تگ‌ها مرتب است: سه تگ اول در یک ردیف تمیز، بقیه در بخش جمع‌شونده‌ی «+n» (باز ماندن هر کارت حتی بعد از تغییر زبان حفظ می‌شود)، و در صفحه‌های خیلی باریک همان ردیف اول به‌جای شکستن، افقی اسکرول می‌شود.
+- برچسب دسترسی از ایران روی هر کارت: «بدون VPN شناخته‌شده»، «نامعلوم» یا «VPN لازم است»، با توضیح کوتاه هنگام نگه داشتن موس. این وضعیت فقط از دامنه و CDN حدس زده می‌شود و تست زنده نیست.
 - بخش «سرویس‌ها در یک نگاه»: چهار شاخص کلیدی، میله‌های سهم دسته‌بندی‌ها و حلقه‌ی درصد سرویس‌های دارای نشانی API.
+- آمار هیرو: شمار سرویس‌ها، مستندات رسمی، نشانی API (با درصد) و سرویس‌های دارای دسترسی «بدون VPN شناخته‌شده».
 - آمار هیرو مستقیماً از داده‌ها محاسبه می‌شود، نه دستی.
 
 ### هم‌رسانی و میان‌برها
 - نشانی اشتراک‌پذیر: جست‌وجو، دسته، فیلتر API، ترتیب و زبان در URL نگه داشته می‌شوند و با باز کردن لینک همان نما برمی‌گردد:
-  `?q=open&cat=…&api=1&tag=coding&sort=api&lang=en`
+  `?q=open&cat=…&api=1&tag=coding&ir=open&sort=api&lang=en`
 - میان‌برها: `/` جست‌وجو را فوکوس می‌کند، `Esc` فقط عبارت جست‌وجو را پاک می‌کند (فیلترها می‌مانند)، `←/→` دسته‌ی بعدی یا قبلی را انتخاب می‌کند، `L` زبان را عوض می‌کند، `T` به بالای صفحه می‌رود و `?` راهنمای میان‌برها را باز می‌کند. میان‌برها وقتی در کادر ورودی هستید غیرفعال‌اند.
 - دکمه‌ی «بالا» بعد از اسکرول، با حلقه‌ی درصد پیشرفت خواندن صفحه، و توست برای نتیجه‌ی کپی.
 
@@ -50,6 +54,8 @@
 | `short`, `desc` | توضیح کوتاه و کامل (فارسی) |
 | `fit` | جمله‌ی «مناسب برای»: سرویس چه هست و برای چه کسی خوب است |
 | `tags` | شناسه‌های تگ (کلیدهای `TAGS`؛ هر تگ برچسب فارسی و انگلیسی دارد) |
+| `ir` | حدس دسترسی از ایران: `open`، `check` یا `vpn` |
+| `irNote` | توضیح کوتاه حدس دسترسی (فارسی؛ معادل انگلیسی در `en.irNote`) |
 | `offer`, `risk` | شرایط اعلام‌شده و نکته ایمنی (فارسی) |
 | `base` | نشانی API، در صورت وجود (فقط https) |
 | `docs` | لینک مستندات، در صورت وجود |
@@ -85,7 +91,7 @@ python3 -m unittest discover -s tests -v
 
 ## English
 
-A bilingual, responsive directory of AI API providers. Each card shows a short "Best for" line (what the service is and who it suits) and a row of clickable tags (multi-model, free tier, gift credit, coding, relay, unconfirmed…), each with a Persian and English label; a tag filters the list and is kept in the URL (`?tag=`). Search works across names, domains, API and docs addresses, descriptions, best-for lines, tag labels, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
+A bilingual, responsive directory of AI API providers. Each card shows a short "Best for" line (what the service is and who it suits), an "Access from Iran" chip (no VPN known / unknown / VPN likely needed, inferred from the domain and CDN, not a live test) and a clean tag row: the first three tags stay on one line, the rest collapse behind "+n" (open state kept across language switches) and scroll sideways on very narrow screens. Tags (multi-model, free tier, gift credit, coding, relay, unconfirmed…) each have a Persian and English label; a tag filters the list and is kept in the URL (`?tag=`). An Iran-access filter (`?ir=`) and a "Clear all filters" button sit next to the other controls, and the hero counts services with API addresses (with a percentage) and services with no known VPN need. Search works across names, domains, API and docs addresses, descriptions, best-for lines, tag labels, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
 
 Search terms are highlighted in card names and descriptions, and the empty state echoes the query with a hint. Keyboard shortcuts: `/` focuses search, `Esc` clears it, `←/→` change category, `L` switches language, `T` goes to the top and `?` opens the shortcut help dialog. The back-to-top button draws your read progress as a ring. Hero numbers count up on first paint, and cards ease in on first load, category change and language change, with their sections following in a short stagger. Card hover, card motion, counting and the progress ring all stop under `prefers-reduced-motion`. Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
 
