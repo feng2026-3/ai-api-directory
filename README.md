@@ -2,53 +2,91 @@
 
 # Matrix AI API Directory
 
-فهرستی دوزبانه و ریسپانسیو برای پیدا کردن ارائه‌دهندگان API هوش مصنوعی، دیدن توضیحات، شرایط اعلام‌شده و نشانی API در موارد موجود.
+فهرستی دوزبانه، ریسپانسیو و سبک برای پیدا کردن ارائه‌دهندگان API هوش مصنوعی: توضیح کوتاه، شرایط اعلام‌شده، نشانی API در صورت موجود بودن، مستندات و نکته ایمنی هر سرویس.
 
 **[باز کردن سایت](https://matrixteam.cv/ai-api-directory/)** · [English](#english) · [گزارش مشکل](https://github.com/matrixteam403-hash/ai-api-directory/issues)
 
-## امکانات
+## آنچه این صفحه دارد
 
-- جست‌وجو در نام، نشانی و توضیحات ارائه‌دهندگان (در هر دو زبان)
-- فیلتر دسته‌بندی و فیلتر «فقط دارای نشانی API»
-- مرتب‌سازی نتایج: پیش‌فرض، نام (الفبا) یا اولویت به موارد دارای نشانی API
-- بخش «سرویس‌ها در یک نگاه»: شاخص‌ها، نمودار میله‌ای دسته‌بندی‌ها و حلقه درصد سرویس‌های دارای نشانی API
-- میان‌برهای کلیدی: `/` برای رفتن به جست‌وجو و `Esc` برای پاک کردن عبارت جست‌وجو
-- نشانی اشتراک‌پذیر: جست‌وجو، دسته، فیلتر API، ترتیب و زبان در URL ذخیره می‌شوند (`?q=&cat=&api=1&sort=&lang=en`)
-- لینک «رفتن به محتوای اصلی»، فوکوس نمایان، `aria-pressed`/`aria-live` و احترام به `prefers-reduced-motion`
-- معرفی با آمار زنده از داده‌های دایرکتوری (تعداد سرویس‌ها، مستندات رسمی، ارائه‌دهنده‌های معرفی‌شده و نشانی‌های API)
-- نمایش و کپی آدرس سایت و آدرس API در صورت موجود بودن
-- طراحی ذغالی تیره با اکسنت سبز، هم‌خوان با دیگر دایرکتوری‌های Matrix Team؛ مناسب موبایل، تبلت و دسکتاپ
-- فونت Vazirmatn به‌صورت محلی در `fonts/`؛ بدون CDN خارجی و بدون وابستگی به شبکه برای فونت یا آیکون
-- برچسب‌گذاری مطالب برگرفته از مستندات رسمی، موارد تست‌نشده و پیوندهای HTTP
-- رابط کامل فارسی و انگلیسی؛ **توضیحات همه ارائه‌دهندگان در هر دو زبان فارسی و انگلیسی است** و با سوییچ FA/EN، `lang`، `dir`، عنوان صفحه و داده‌ها عوض می‌شوند
+### جست‌وجو و فیلتر
+- جست‌وجوی زنده در نام، دامنه، نشانی سایت و API، مستندات، توضیحات، شرایط، نکات ایمنی و دسته‌بندی — در هر دو زبان.
+- نرمال‌سازی فارسی: «ي/ى → ی»، «ك → ک»، «أ/إ/آ → ا»، «ة → ه»، حذف اعراب و کسک‌ها (ZWNJ/ZWJ)، و تبدیل ارقام فارسی و عربی به لاتین. فاصله‌ها بی‌اثرند.
+- فیلتر دسته‌بندی با شمارنده، فیلتر «فقط دارای نشانی API» و مرتب‌سازی (پیش‌فرض، نام، اولویت به موارد دارای API).
+- شمارنده نتیجه با `aria-live` و پیام «نتیجه‌ای پیدا نشد» با دکمه‌ی پاک‌سازی.
 
-> **مهم:** شرایط رایگان، نام مدل‌ها، اعتبار و نشانی API موارد معرفی‌شده مستقلاً تست نشده‌اند و ممکن است تغییر کنند، منقضی شده یا نیازمند پرداخت باشند. موارد «مستندات رسمی» بر پایه مستندات‌اند، نه تست عملی حساب یا API. هیچ سرویس ناشناسی را با داده حساس یا کلید شخصی امتحان نکنید. ارتباط با هیچ ارائه‌دهنده‌ای تأیید یا تضمین نمی‌شود.
+### مرور داده‌ها
+- کارت هر سرویس: مونوگرام دوحرفی، دامنه، دسته، برچسب «تأییدشده»/«تأییدنشده»، برچسب «لینک HTTP»، شرایط اعلام‌شده، نشانی API (تست‌نشده)، نکته ایمنی، لینک مستندات، توضیح بیشتر و دکمه‌های بازدید و کپی.
+- بخش «سرویس‌ها در یک نگاه»: چهار شاخص کلیدی، میله‌های سهم دسته‌بندی‌ها و حلقه‌ی درصد سرویس‌های دارای نشانی API.
+- آمار هیرو مستقیماً از داده‌ها محاسبه می‌شود، نه دستی.
 
-## اجرا و توسعه
+### هم‌رسانی و میان‌برها
+- نشانی اشتراک‌پذیر: جست‌وجو، دسته، فیلتر API، ترتیب و زبان در URL نگه داشته می‌شوند و با باز کردن لینک همان نما برمی‌گردد:
+  `?q=open&cat=…&api=1&sort=api&lang=en`
+- `/` جست‌وجو را فوکوس می‌کند و `Esc` فقط عبارت جست‌وجو را پاک می‌کند (فیلترها می‌مانند).
+- دکمه‌ی «بالا» بعد از اسکرول، و توست برای نتیجه‌ی کپی.
 
-پروژه استاتیک است و مرحله نصب یا ساخت ندارد. `index.html` را در مرورگر باز کنید یا در پوشه پروژه اجرا کنید:
+## دسترس‌پذیری و عملکرد
+
+- لینک «رفتن به محتوای اصلی»، فوکوس نمایان برای همه‌ی کنترل‌ها، `aria-pressed` روی کلیدهای زبان و فیلترها، `aria-labelledby` روی هر کارت، برچسب `aria` برای لینک‌ها و حلقه‌ی درصد، و `role="status"` برای توست.
+- چیدمان RTL/LTR کامل: با تغییر زبان، `lang` و `dir` و برچسب‌های دسترس‌پذیری همه‌ی بخش‌ها یک‌جا عوض می‌شوند.
+- احترام به `prefers-reduced-motion`: همه‌ی انیمیشن‌ها و انتقال‌ها خاموش می‌شوند.
+- سبک و بدون وابستگی: یک فایل HTML، فونت محلی و آیکون‌های SVG درون‌خطی. هیچ درخواست خارجی برای فونت یا آیکون زده نمی‌شود.
+- امن‌سازی خروجی: همه‌ی متن‌های داده پیش از تزریق در HTML escape می‌شوند.
+- بدون سرریز افقی از ۳۲۰px تا ۱۴۴۰px در هر دو زبان.
+
+## ساختار داده
+
+داده‌ها در ثابت `DATA` داخل `index.html` هستند و هر مورد این فیلدها را دارد:
+
+| فیلد | معنی |
+| --- | --- |
+| `id` | شناسه‌ی یکتا |
+| `name` | نام سرویس |
+| `url` | نشانی سایت (https یا http) |
+| `cat` | «مستندات رسمی» یا «پرووایدرهای معرفی‌شده» |
+| `short`, `desc` | توضیح کوتاه و کامل (فارسی) |
+| `offer`, `risk` | شرایط اعلام‌شده و نکته ایمنی (فارسی) |
+| `base` | نشانی API، در صورت وجود (فقط https) |
+| `docs` | لینک مستندات، در صورت وجود |
+| `verified` | آیا مورد از مستندات رسمی آمده |
+| `en` | همان متن‌های کوتاه، کامل، شرایط، ایمنی و یادداشت به انگلیسی |
+| `status`, `note` | یادداشت داخلی (در کارت رندر نمی‌شوند) |
+
+برای افزودن سرویس، یک آبجکت به `DATA` اضافه کنید و `python3 -m unittest discover -s tests` را اجرا کنید.
+
+## اجرا
+
+پروژه استاتیک است و مرحله‌ی نصب یا ساخت ندارد. `index.html` را مستقیم باز کنید یا در پوشه پروژه:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-سپس به `http://localhost:8000` بروید. داده‌ها داخل ثابت `DATA` در فایل `index.html` قرار دارند و هر مورد، متن‌های فارسی و انگلیسی (`en`) دارد. فونت از `fonts/Vazirmatn-VF.woff2` بارگذاری می‌شود و آیکون‌ها و نشان سرویس‌ها محلی و بدون درخواست خارجی‌اند. ارسال محتوا به سایت‌های ارائه‌دهنده صرفاً با کلیک شما انجام می‌شود. امکان کپی در مرورگر به دسترسی کلیپ‌بورد و محیط امن وابسته است.
+سپس `http://localhost:8000` را باز کنید.
 
-### آزمون
+## آزمون
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
-این تست‌ها ساختار داده، کامل بودن متن‌های انگلیسی، محلی بودن فونت و نبود CDN خارجی را بررسی می‌کنند و آزمایش اتصال یا اعتبار APIها نیستند.
+تست‌های `tests/test_data.py` بررسی می‌کنند: یکتایی شناسه‌ها، وجود نام و توضیح، معتبر بودن نشانی سایت (http/https)، فقط دو دسته‌ی مجاز، https بودن نشانی‌های API، کامل و انگلیسی بودن متن‌های `en` بدون حرف فارسی، وجود بلوک‌های `fa` و `en`، و محلی بودن فونت بدون CDN خارجی. این تست‌ها اتصال یا اعتبار خود APIها را آزمایش نمی‌کنند.
+
+## استقرار
+
+شاخه‌ی `main` منبع سایت است و با GitHub Pages روی `https://matrixteam.cv/ai-api-directory/` منتشر می‌شود. هر تغییر روی `main` پس از چند دقیقه در سایت زنده دیده می‌شود.
+
+> **مهم:** شرایط رایگان، نام مدل‌ها، اعتبار و نشانی API موارد معرفی‌شده مستقلاً تست نشده‌اند و ممکن است تغییر کنند، منقضی شوند یا نیازمند پرداخت باشند. موارد «مستندات رسمی» بر پایه‌ی مستندات‌اند، نه تست عملی حساب یا API. هیچ سرویس ناشناسی را با داده حساس یا کلید شخصی امتحان نکنید. ارتباط با هیچ ارائه‌دهنده‌ای تأیید یا تضمین نمی‌شود.
 
 ## English
 
-A bilingual, responsive directory of AI API providers with search, category and API-address filters, API addresses when available, and a graphite dark theme with emerald accents that matches the other Matrix Team directories. The hero summary shows live stats from the directory data, a sort control orders the results, and a "Providers at a glance" section shows category bars, key numbers and the share of services with an API address. Keyboard users get a skip link, visible focus and `/` (focus search) and `Esc` (clear the search) shortcuts. The current search, filter, sort and language are kept in the URL, so a link restores the same view. The interface is available in Persian (RTL, default) and English (LTR); all provider descriptions, offers and safety notes are available in both languages.
+A bilingual, responsive directory of AI API providers. Search works across names, domains, API and docs addresses, descriptions, offers, safety notes and categories in both languages, with Persian text normalization (Arabic letter variants, diacritics, ZWNJ and Persian/Arabic digits). Category and "API address only" filters, a sort control and a shareable URL (`?q=&cat=&api=1&sort=&lang=en`) restore the same view. A "Providers at a glance" section shows key numbers, category shares and the percentage of services with an API address. The UI is fully available in Persian (RTL, default) and English (LTR), with `lang`, `dir` and all labels switched together.
+
+Accessibility: skip link, visible focus, `aria-pressed`, `aria-live` result count, labelled cards and a `prefers-reduced-motion` fallback. Performance: one static HTML file, a locally bundled Vazirmatn font and inline SVG icons, so there are no external font or icon requests. All directory text is HTML-escaped before rendering. Run `python3 -m unittest discover -s tests -v` to check the data and markup invariants.
 
 **[Live site](https://matrixteam.cv/ai-api-directory/)**
 
-The Vazirmatn font is bundled locally in `fonts/` and service monograms are drawn locally, so the page makes no external font or icon requests. Provider offers, claims and community-listed API URLs have not been independently tested and can expire or require payment. Entries labelled official documentation are based on provider documentation, not live API tests. Review pricing, privacy and security before use. Providers are opened only when you select a link.
+Provider offers, claims and community-listed API URLs have not been independently tested and can expire or require payment. Entries labelled official documentation are based on provider documentation, not live API tests. Review pricing, privacy and security before use. Providers are opened only when you select a link.
 
 ## License
 

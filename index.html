@@ -17,7 +17,17 @@
 <meta property="og:image" content="https://matrixteam.cv/ai-api-directory/og-image.png">
 <meta property="og:locale" id="og-locale" content="fa_IR">
 <meta property="og:locale:alternate" content="en_US">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" id="tw-title" content="دایرکتوری API هوش مصنوعی | Matrix Team">
+<meta name="twitter:description" id="tw-desc" content="دایرکتوری دوزبانه APIهای هوش مصنوعی از Matrix Team؛ جست‌وجو در ارائه‌دهندگان، مشاهده شرایط اعلام‌شده، نشانی API و نکات ایمنی.">
+<meta name="twitter:image" content="https://matrixteam.cv/ai-api-directory/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matrix Team AI API Directory">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AI API Directory","alternateName":"دایرکتوری API هوش مصنوعی","url":"https://matrixteam.cv/ai-api-directory/","inLanguage":["fa","en"],"description":"A bilingual directory of AI API providers with stated offers, API addresses and safety notes.","publisher":{"@type":"Organization","name":"Matrix Team","url":"https://matrixteam.cv/"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://matrixteam.cv/ai-api-directory/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>
 <link rel="preload" href="./fonts/Vazirmatn-VF.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Vazirmatn";src:url("./fonts/Vazirmatn-VF.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -77,6 +87,13 @@ html[dir="rtl"] .brand-text small{text-align:end}
 .hero-kicker{display:inline-flex;align-items:center;gap:8px;color:#c8f8d8;font:800 10px/1.5 system-ui,sans-serif;letter-spacing:.16em;direction:ltr;background:rgba(3,20,10,.4);border:1px solid rgba(142,240,178,.22);border-radius:999px;padding:6px 12px}
 .hero-kicker span{width:7px;height:7px;border-radius:50%;background:#86efac;box-shadow:0 0 12px #86efac}
 .hero-kicker i{width:3px;height:3px;border-radius:50%;background:#c8f8d8}
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise .62s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero-copy>:nth-child(2){animation-delay:.05s}.hero-copy>:nth-child(3){animation-delay:.1s}
+  .hero-copy>:nth-child(4){animation-delay:.15s}.hero-copy>:nth-child(5){animation-delay:.2s}
+  .hero-copy>:nth-child(6){animation-delay:.25s}.hero-copy>:nth-child(7){animation-delay:.3s}.hero-copy>:nth-child(8){animation-delay:.35s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero h1{font-size:clamp(27px,3.7vw,45px);margin:18px 0 12px;line-height:1.4;letter-spacing:-.02em;font-weight:800;color:#fff;text-wrap:balance}
 .hero h1 em{font-style:normal;color:#a8ffca}
 .hero p.lead{max-width:620px;margin:0;color:#e2f6e9;font-size:14.5px;line-height:1.95}
@@ -206,7 +223,8 @@ html[dir="ltr"] .sort select{padding:8px 20px 8px 2px}
 
 /* Grid and cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;padding-bottom:44px}
-.card{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--radius);border:1px solid #2b2d32;background:linear-gradient(180deg,#18191d,#141518);box-shadow:0 10px 25px rgba(0,0,0,.14);transition:border-color .2s,transform .2s,box-shadow .2s}
+.card{position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:var(--radius);border:1px solid #2b2d32;background:linear-gradient(180deg,#18191d,#141518);box-shadow:0 10px 25px rgba(0,0,0,.14);transition:border-color .2s,transform .2s,box-shadow .2s;animation:cardIn .45s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:min(calc(var(--i,0)*24ms),300ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @media(hover:hover) and (pointer:fine){
   .card:hover{border-color:#1e8a4d;transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.4)}
 }
@@ -399,7 +417,7 @@ footer p{margin:0}
 
   <div class="results-bar">
     <p class="count" id="count" aria-live="polite"></p>
-    <button type="button" class="linkbtn" id="reset" data-reset hidden>پاک کردن فیلترها</button>
+    <button type="button" class="linkbtn" id="reset" data-reset data-i18n="reset" hidden>پاک کردن فیلترها</button>
   </div>
   <section class="grid" id="grid" aria-label="فهرست ارائه‌دهندگان"></section>
 
@@ -579,12 +597,12 @@ function match(d,nq){
   const idx=SEARCH.get(d);
   return nq.split(" ").every(w=>idx.t.includes(w)||idx.c.includes(w));
 }
-function card(d){
+function card(d,i){
   const t=I18N[lang], e=lang==="en"&&d.en?d.en:null;
   const L=k=>(e&&e[k])||d[k]||"";
   const h=host(d.url), sh=L("short"), http=String(d.url).startsWith("http://");
   const hue=hueFor(d.name);
-  return `<article class="card" aria-labelledby="t-${esc(d.id)}">
+  return `<article class="card" style="--i:${i||0}" aria-labelledby="t-${esc(d.id)}">
     <div class="chead">
       <div class="logo" style="--h:${hue}" aria-hidden="true">${esc(monogram(d.name))}</div>
       <div class="ctitle"><h3 id="t-${esc(d.id)}">${esc(d.name)}</h3><p><span dir="ltr">${esc(h)}</span>${sh?`<span class="sep" aria-hidden="true">·</span>${esc(sh)}`:""}</p></div>
@@ -598,10 +616,10 @@ function card(d){
     ${L("offer")?`<div class="box"><span class="kv-label">${esc(t.offerLabel)}</span>${esc(L("offer"))}</div>`:""}
     ${d.base?`<div class="box"><span class="kv-label">${esc(t.apiLabel)}</span><div class="api-row"><code dir="ltr">${esc(d.base)}</code><button type="button" class="copybtn" data-copy="${esc(d.base)}" aria-label="${esc(t.copyApiAria)}">${ICON_COPY}<span>${esc(t.copy)}</span></button></div></div>`:""}
     ${L("risk")?`<div class="box box-risk"><span class="kv-label">${esc(t.riskLabel)}</span>${esc(L("risk"))}</div>`:""}
-    ${d.docs?`<a class="docs-link" href="${esc(d.docs)}" target="_blank" rel="noopener noreferrer">${ICON_DOC}${esc(t.docs)}${ICON_EXT}</a>`:""}
+    ${d.docs?`<a class="docs-link" href="${esc(d.docs)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t.docs)} (${esc(t.newTab)})">${ICON_DOC}${esc(t.docs)}${ICON_EXT}</a>`:""}
     ${d.note?`<details><summary>${esc(t.more)}</summary><p>${esc((e&&e.note)||d.note)}</p></details>`:""}
     <div class="cfoot">
-      <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener nofollow noreferrer">${ICON_EXT}${esc(t.visit)}</a>
+      <a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener nofollow noreferrer" aria-label="${esc(t.visit)} ${esc(d.name)} (${esc(t.newTab)})">${ICON_EXT}${esc(t.visit)}</a>
       <button type="button" class="ghost" data-copy="${esc(d.url)}" aria-label="${esc(t.copySiteAria)}">${ICON_COPY}<span>${esc(t.copy)}</span></button>
     </div>
   </article>`;
@@ -631,8 +649,8 @@ function render(){
   $("#count").textContent=list.length===1?fmt(list.length)+" "+t.resultOne:cnt;
   $("#grid").setAttribute("aria-label",t.gridAria);
   $("#grid").setAttribute("aria-busy","false");
-  $("#grid").innerHTML=list.length?list.map(card).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3><p>${esc(t.empty)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
-  $("#reset").hidden=!(q.trim()||cat!=="*"||apiOnly);
+  $("#grid").innerHTML=list.length?list.map((d,i)=>card(d,i)).join(""):`<div class="empty">${ICON_EMPTY}<h3>${esc(t.emptyTitle)}</h3><p>${esc(t.empty)}</p><button type="button" class="ghost" data-reset>${esc(t.emptyBtn)}</button></div>`;
+  $("#reset").hidden=!(q.trim()||cat!=="*"||apiOnly||sortBy!=="default");
   syncUrl();
 }
 function applyLang(){
@@ -644,6 +662,9 @@ function applyLang(){
   const ot=document.getElementById("og-title"); if(ot)ot.setAttribute("content",t.pageTitle);
   const od=document.getElementById("og-desc"); if(od)od.setAttribute("content",t.metaDesc);
   const ol=document.getElementById("og-locale"); if(ol)ol.setAttribute("content",lang==="fa"?"fa_IR":"en_US");
+  const tt=document.getElementById("tw-title"); if(tt)tt.setAttribute("content",t.pageTitle);
+  const td=document.getElementById("tw-desc"); if(td)td.setAttribute("content",t.metaDesc);
+  const cd=document.getElementById("count"); if(cd)cd.setAttribute("lang",lang);
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n]; if(typeof v==="string")el.innerHTML=v;});
   $("#q").placeholder=t.ph; $("#q").setAttribute("aria-label",t.searchAria);
   $("#clr").setAttribute("aria-label",t.clearAria);
