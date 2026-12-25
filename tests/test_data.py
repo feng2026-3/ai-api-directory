@@ -21,6 +21,14 @@ class DirectoryTests(unittest.TestCase):
         self.assertRegex(HTML, r'navMode=had\?"push":"replace";')
         self.assertIn('id="reset"', HTML)
 
+    def test_clear_all_captures_active_filters_before_resetting_them(self):
+        reset = re.search(r'function resetAll\(\)\{(.*?)\n\}', HTML, re.S)
+        self.assertIsNotNone(reset)
+        body = reset.group(1)
+        self.assertLess(body.index('const had='), body.index('q="";'))
+        self.assertRegex(body, r'const had=q\.trim\(\)\|\|cat!=="\*"\|\|apiOnly\|\|tagFilter\|\|irFilter\|\|sortBy!=="default";')
+        self.assertIn('navMode=had?"push":"replace";', body)
+
     def test_start_shortlist_ids_exist(self):
         shortlist = re.search(r'const START=\[(.*?)\];', HTML)
         self.assertIsNotNone(shortlist)

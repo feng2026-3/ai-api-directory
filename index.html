@@ -1147,11 +1147,12 @@ function applyLang(){
   }
 }
 function resetAll(){
+  // Capture the current state before clearing so Back can restore active filters.
+  const had=q.trim()||cat!=="*"||apiOnly||tagFilter||irFilter||sortBy!=="default";
   q=""; $("#q").value=""; $("#clr").hidden=true; cat="*"; apiOnly=false; tagFilter="";
   sortBy="default"; $("#sort").value="default"; irFilter=""; $("#irSel").value="";
   clearTimeout(qTimer);
   // One history entry, so Back returns to the filters you had before clearing; nothing to clear adds none.
-  const had=q.trim()||cat!=="*"||apiOnly||tagFilter||irFilter||sortBy!=="default";
   navMode=had?"push":"replace";
   renderChips(); renderApiOnly(); render();
 }
